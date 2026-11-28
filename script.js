@@ -13,6 +13,9 @@
   const searchInput = document.getElementById("expense-search");
   const filterCategory = document.getElementById("filter-category");
   const resetFilters = document.getElementById("reset-filters");
+  const chartStart = document.getElementById("chart-start");
+  const chartEnd = document.getElementById("chart-end");
+  let chartPeriod;
   const money = value => `${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₸`;
   const localDay = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
@@ -44,6 +47,57 @@
   function setError(input, message) {
     document.getElementById(`${input.id}-error`).textContent = message;
     input.setAttribute("aria-invalid", String(Boolean(message)));
+  }
+
+  function resetChartPeriod() {
+    const today = localDay(new Date());
+    chartPeriod = { start: `${today.slice(0, 7)}-01`, end: today };
+    chartStart.value = chartPeriod.start;
+    chartEnd.value = chartPeriod.end;
+    setError(chartStart, "");
+    setError(chartEnd, "");
+  }
+
+  function renderChart() {
+    const days = new Map();
+    let total = 0n;
+    let maximum = 0n;
+    for (const item of expenses) {
+      if (item.date < chartPeriod.start || item.date > chartPeriod.end) continue;
+      const daily = (days.get(item.date) || 0n) + BigInt(item.amount);
+      days.set(item.date, daily);
+      total += BigInt(item.amount);
+      if (daily > maximum) maximum = daily;
+    }
+    const displayDate = value => value.split("-").reverse().join(".");
+    document.getElementById("chart-period").textContent =
+      `${displayDate(chartPeriod.start)} — ${displayDate(chartPeriod.end)}`;
+    document.getElementById("chart-total").textContent = money(total);
+    document.getElementById("chart-empty").hidden = days.size > 0;
+    const fragment = document.createDocumentFragment();
+    for (const [day, amount] of [...days].sort(([a], [b]) => a.localeCompare(b))) {
+      const row = document.createElement("li");
+      row.className = "chart-row";
+      const label = document.createElement("div");
+      label.className = "chart-label";
+      const date = document.createElement("time");
+      date.dateTime = day;
+      date.textContent = displayDate(day);
+      const sum = document.createElement("strong");
+      sum.textContent = money(amount);
+      label.append(date, sum);
+      const track = document.createElement("div");
+      track.className = "chart-track";
+      track.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("div");
+      fill.className = "chart-fill";
+      // Scale with integers before converting a bounded percentage to Number.
+      fill.style.width = `${Number(amount * 10000n / maximum) / 100}%`;
+      track.append(fill);
+      row.append(label, track);
+      fragment.append(row);
+    }
+    document.getElementById("chart-bars").replaceChildren(fragment);
   }
 
   function render() {
@@ -91,6 +145,7 @@
       fragment.append(row);
     }
     list.replaceChildren(fragment);
+    renderChart();
   }
 
   form.addEventListener("submit", event => {
@@ -126,6 +181,23 @@
     amountInput.focus();
   });
 
+  document.getElementById("chart-form").addEventListener("submit", event => {
+    event.preventDefault();
+    let startError = validDate(chartStart.value) ? "" : "Укажите корректную дату";
+    const endError = validDate(chartEnd.value) ? "" : "Укажите корректную дату";
+    if (!startError && !endError && chartStart.value > chartEnd.value) {
+      startError = "Начальная дата должна быть не позже конечной";
+    }
+    setError(chartStart, startError);
+    setError(chartEnd, endError);
+    if (startError || endError) {
+      (startError ? chartStart : chartEnd).focus();
+      return;
+    }
+    chartPeriod = { start: chartStart.value, end: chartEnd.value };
+    renderChart();
+  });
+
   searchInput.addEventListener("input", render);
   filterCategory.addEventListener("change", render);
   resetFilters.addEventListener("click", () => {
@@ -138,10 +210,12 @@
   window.addEventListener("pageshow", () => {
     searchInput.value = "";
     filterCategory.value = "";
+    resetChartPeriod();
     render();
   });
   searchInput.value = "";
   filterCategory.value = "";
+  resetChartPeriod();
   dateInput.value = localDay(new Date());
   render();
   // Refresh the month total when returning to an open page or crossing midnight.

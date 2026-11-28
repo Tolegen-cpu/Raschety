@@ -44,6 +44,32 @@
       <div><h2 id="summary-title">За текущий месяц</h2><p id="month-label"></p></div>
       <strong id="month-total" aria-live="polite">0 ₸</strong>
     </section>
+    <section class="card chart" aria-labelledby="chart-title">
+      <h2 id="chart-title">График расходов</h2>
+      <p class="chart-note">Все категории, независимо от поиска</p>
+      <form id="chart-form" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="chart-start">С даты</label>
+            <input id="chart-start" type="date" required aria-describedby="chart-start-error">
+            <p id="chart-start-error" class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="chart-end">По дату</label>
+            <input id="chart-end" type="date" required aria-describedby="chart-end-error">
+            <p id="chart-end-error" class="error" aria-live="polite"></p>
+          </div>
+        </div>
+        <button type="submit">Показать</button>
+      </form>
+      <div class="chart-summary" role="status">
+        <p id="chart-period"></p>
+        <p>Итого за период: <strong id="chart-total">0 ₸</strong></p>
+      </div>
+      <p id="chart-empty" class="empty">За этот период нет трат</p>
+      <ul id="chart-bars" aria-label="Расходы по дням"></ul>
+      <p class="chart-note chart-caption">Показаны дни с расходами</p>
+    </section>
     <section class="card filters" aria-labelledby="filter-title">
       <h2 id="filter-title">Поиск и фильтр</h2>
       <div class="fields">

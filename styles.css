@@ -34,6 +34,16 @@ button:hover { background: #194b35; }
 #month-total { font-size: clamp(24px, 5vw, 32px); overflow-wrap: anywhere; text-align: right; }
 .filters { margin-bottom: 28px; }
 .filter-summary { display: grid; gap: 8px; margin-bottom: 16px; overflow-wrap: anywhere; }
+.chart { margin-bottom: 28px; }
+.chart-note { color: #66756e; font-size: 14px; margin-bottom: 18px; }
+.chart-summary { display: grid; gap: 8px; margin: 20px 0; overflow-wrap: anywhere; }
+#chart-bars { display: grid; gap: 16px; list-style: none; padding: 0; margin: 0; }
+.chart-row { min-width: 0; }
+.chart-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 7px; }
+.chart-label strong { min-width: 0; overflow-wrap: anywhere; }
+.chart-track { height: 14px; border-radius: 7px; background: #edf2ee; overflow: hidden; }
+.chart-fill { height: 100%; border-radius: inherit; background: #246247; }
+.chart-caption { margin: 18px 0 0; }
 #expense-list { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
 .expense { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
 .expense-category { font-weight: 600; }

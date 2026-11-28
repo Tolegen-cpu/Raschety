@@ -10,6 +10,9 @@
   const commentInput = document.getElementById("comment");
   const status = document.getElementById("status");
   const list = document.getElementById("expense-list");
+  const searchInput = document.getElementById("expense-search");
+  const filterCategory = document.getElementById("filter-category");
+  const resetFilters = document.getElementById("reset-filters");
   const money = value => `${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₸`;
   const localDay = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
@@ -50,11 +53,21 @@
       .reduce((sum, item) => sum + BigInt(item.amount), 0n);
     document.getElementById("month-total").textContent = money(total);
     document.getElementById("month-label").textContent = now.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
-    document.getElementById("empty-state").hidden = expenses.length > 0;
+    const query = searchInput.value.trim().toLocaleLowerCase("ru-RU");
+    const filtering = query !== "" || filterCategory.value !== "";
+    document.getElementById("filter-summary").hidden = !filtering;
     const fragment = document.createDocumentFragment();
     // New entries are stored first; the index breaks ties for equal dates.
     const ordered = expenses.map((item, index) => ({ item, index }))
+      .filter(({ item }) => (!filterCategory.value || item.category === filterCategory.value) &&
+        (!query || item.comment.toLocaleLowerCase("ru-RU").includes(query)))
       .sort((a, b) => b.item.date.localeCompare(a.item.date) || a.index - b.index);
+    document.getElementById("filter-count").textContent = `Найдено: ${ordered.length}`;
+    document.getElementById("filter-total").textContent = money(
+      ordered.reduce((sum, { item }) => sum + BigInt(item.amount), 0n));
+    const emptyState = document.getElementById("empty-state");
+    emptyState.hidden = ordered.length > 0;
+    emptyState.textContent = filtering ? "Ничего не найдено" : "Пока нет трат";
     for (const { item } of ordered) {
       const row = document.createElement("li");
       row.className = "card expense";
@@ -113,6 +126,22 @@
     amountInput.focus();
   });
 
+  searchInput.addEventListener("input", render);
+  filterCategory.addEventListener("change", render);
+  resetFilters.addEventListener("click", () => {
+    searchInput.value = "";
+    filterCategory.value = "";
+    render();
+  });
+
+  // Explicitly reset transient filters, including browser-restored field values.
+  window.addEventListener("pageshow", () => {
+    searchInput.value = "";
+    filterCategory.value = "";
+    render();
+  });
+  searchInput.value = "";
+  filterCategory.value = "";
   dateInput.value = localDay(new Date());
   render();
   // Refresh the month total when returning to an open page or crossing midnight.

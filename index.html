@@ -44,8 +44,29 @@
       <div><h2 id="summary-title">За текущий месяц</h2><p id="month-label"></p></div>
       <strong id="month-total" aria-live="polite">0 ₸</strong>
     </section>
+    <section class="card filters" aria-labelledby="filter-title">
+      <h2 id="filter-title">Поиск и фильтр</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="expense-search">Поиск по комментарию</label>
+          <input id="expense-search" type="search" placeholder="Например, продукты" aria-controls="expense-list">
+        </div>
+        <div class="field">
+          <label for="filter-category">Категория</label>
+          <select id="filter-category" aria-controls="expense-list">
+            <option value="">Все категории</option>
+            <option>Еда</option><option>Транспорт</option><option>Дом</option><option>Другое</option>
+          </select>
+        </div>
+      </div>
+      <button id="reset-filters" type="button">Сбросить</button>
+    </section>
     <section aria-labelledby="list-title">
       <h2 id="list-title">Все траты</h2>
+      <div id="filter-summary" class="filter-summary" role="status" hidden>
+        <p id="filter-count"></p>
+        <p>Итого по фильтру: <strong id="filter-total">0 ₸</strong></p>
+      </div>
       <p id="empty-state" class="card empty">Пока нет трат</p>
       <ul id="expense-list" aria-label="Список трат"></ul>
     </section>

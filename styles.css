@@ -35,6 +35,11 @@ button:hover { background: #194b35; }
 .filters { margin-bottom: 28px; }
 .filter-summary { display: grid; gap: 8px; margin-bottom: 16px; overflow-wrap: anywhere; }
 .monthly-report { margin-bottom: 28px; }
+.monthly-limit { margin-bottom: 28px; }
+.limit-saved { margin-bottom: 20px; overflow-wrap: anywhere; }
+#limit-status { margin-top: 12px; font-size: 14px; overflow-wrap: anywhere; }
+#limit-status:empty { display: none; }
+button:disabled { background: #66756e; cursor: not-allowed; }
 .report-result { display: grid; gap: 8px; margin-top: 20px; overflow-wrap: anywhere; }
 .chart { margin-bottom: 28px; }
 .chart-note { color: #66756e; font-size: 14px; margin-bottom: 18px; }

@@ -44,6 +44,20 @@
       <div><h2 id="summary-title">За текущий месяц</h2><p id="month-label"></p></div>
       <strong id="month-total" aria-live="polite">0 ₸</strong>
     </section>
+    <section class="card monthly-limit" aria-labelledby="limit-title">
+      <h2 id="limit-title">Лимит месяца</h2>
+      <p id="limit-month-label" class="chart-note"></p>
+      <p class="limit-saved">Лимит: <strong id="limit-saved" aria-live="polite">Не задан</strong></p>
+      <form id="limit-form" novalidate>
+        <div class="field">
+          <label for="monthly-limit">Лимит, ₸</label>
+          <input id="monthly-limit" type="text" inputmode="numeric" placeholder="Например, 80 000" required aria-describedby="monthly-limit-error">
+          <p id="monthly-limit-error" class="error" aria-live="polite"></p>
+        </div>
+        <button id="save-limit" type="submit">Сохранить</button>
+        <p id="limit-status" role="status"></p>
+      </form>
+    </section>
     <section class="card monthly-report" aria-labelledby="report-title">
       <h2 id="report-title">Отчёт за месяц</h2>
       <div class="field">

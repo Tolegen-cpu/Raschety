@@ -16,6 +16,12 @@
   const chartStart = document.getElementById("chart-start");
   const chartEnd = document.getElementById("chart-end");
   const reportMonthInput = document.getElementById("report-month");
+  const limitStorageKey = "personal-monthly-limits-v1";
+  const limitInput = document.getElementById("monthly-limit");
+  const limitStatus = document.getElementById("limit-status");
+  let limits = {};
+  let limitsReadable = true;
+  let limitMonth;
   let chartPeriod;
   let reportMonth;
   const money = value => `${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₸`;
@@ -50,6 +56,71 @@
     document.getElementById(`${input.id}-error`).textContent = message;
     input.setAttribute("aria-invalid", String(Boolean(message)));
   }
+
+  try {
+    const saved = localStorage.getItem(limitStorageKey);
+    if (saved !== null) {
+      const parsed = JSON.parse(saved);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) ||
+          !Object.entries(parsed).every(([month, amount]) =>
+            /^\d{4}-(0[1-9]|1[0-2])$/.test(month) && !month.startsWith("0000") &&
+            Number.isSafeInteger(amount) && amount > 0)) {
+        throw new Error("Invalid limits");
+      }
+      limits = parsed;
+    }
+  } catch {
+    limitsReadable = false;
+    limitStatus.textContent = "Не удалось прочитать лимиты. Проверьте хранилище и обновите страницу.";
+    limitInput.disabled = true;
+    document.getElementById("save-limit").disabled = true;
+  }
+
+  function renderLimit() {
+    const now = new Date();
+    const month = localDay(now).slice(0, 7);
+    if (month !== limitMonth) {
+      limitMonth = month;
+      limitInput.value = limitsReadable && limits[month] ? String(limits[month]) : "";
+      setError(limitInput, "");
+      if (limitsReadable) limitStatus.textContent = "";
+    }
+    document.getElementById("limit-month-label").textContent =
+      now.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
+    document.getElementById("limit-saved").textContent = !limitsReadable ? "Недоступен" :
+      limits[month] ? money(limits[month]) : "Не задан";
+  }
+
+  document.getElementById("limit-form").addEventListener("submit", event => {
+    event.preventDefault();
+    // Do not save a draft from the previous month into the new month.
+    const month = localDay(new Date()).slice(0, 7);
+    if (month !== limitMonth) {
+      renderLimit();
+      if (limitsReadable) limitStatus.textContent = "Месяц изменился. Введите лимит заново.";
+      return;
+    }
+    if (!limitsReadable) return;
+    limitStatus.textContent = "";
+    const rawAmount = limitInput.value.trim().replace(/[ \u00a0\u202f]/g, "");
+    const amount = Number(rawAmount);
+    const invalid = !/^\d+$/.test(rawAmount) || !Number.isSafeInteger(amount) || amount <= 0;
+    setError(limitInput, invalid ? "Введите положительную сумму в целых тенге, например 80 000." : "");
+    if (invalid) {
+      limitInput.focus();
+      return;
+    }
+    const next = { ...limits, [month]: amount };
+    try {
+      localStorage.setItem(limitStorageKey, JSON.stringify(next));
+    } catch {
+      limitStatus.textContent = "Не удалось сохранить лимит. Проверьте доступ к хранилищу браузера.";
+      return;
+    }
+    limits = next;
+    renderLimit();
+    limitStatus.textContent = "Лимит сохранён";
+  });
 
   function resetChartPeriod() {
     const today = localDay(new Date());
@@ -173,6 +244,7 @@
     list.replaceChildren(fragment);
     renderReport();
     renderChart();
+    renderLimit();
   }
 
   form.addEventListener("submit", event => {

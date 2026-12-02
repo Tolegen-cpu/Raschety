@@ -44,6 +44,19 @@
       <div><h2 id="summary-title">За текущий месяц</h2><p id="month-label"></p></div>
       <strong id="month-total" aria-live="polite">0 ₸</strong>
     </section>
+    <section class="card monthly-report" aria-labelledby="report-title">
+      <h2 id="report-title">Отчёт за месяц</h2>
+      <div class="field">
+        <label for="report-month">Месяц</label>
+        <input id="report-month" type="month" required aria-describedby="report-month-error">
+        <p id="report-month-error" class="error" aria-live="polite"></p>
+      </div>
+      <div class="report-result" role="status">
+        <p id="report-month-label"></p>
+        <p>Итого: <strong id="report-total">0 ₸</strong></p>
+        <p id="report-empty" class="empty">За этот месяц нет трат</p>
+      </div>
+    </section>
     <section class="card chart" aria-labelledby="chart-title">
       <h2 id="chart-title">График расходов</h2>
       <p class="chart-note">Все категории, независимо от поиска</p>

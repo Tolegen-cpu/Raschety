@@ -15,7 +15,9 @@
   const resetFilters = document.getElementById("reset-filters");
   const chartStart = document.getElementById("chart-start");
   const chartEnd = document.getElementById("chart-end");
+  const reportMonthInput = document.getElementById("report-month");
   let chartPeriod;
+  let reportMonth;
   const money = value => `${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₸`;
   const localDay = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
@@ -56,6 +58,30 @@
     chartEnd.value = chartPeriod.end;
     setError(chartStart, "");
     setError(chartEnd, "");
+  }
+
+  function resetReportMonth() {
+    reportMonth = localDay(new Date()).slice(0, 7);
+    reportMonthInput.value = reportMonth;
+    setError(reportMonthInput, "");
+  }
+
+  function renderReport() {
+    const total = expenses.filter(item => item.date.slice(0, 7) === reportMonth)
+      .reduce((sum, item) => sum + BigInt(item.amount), 0n);
+    document.getElementById("report-month-label").textContent =
+      new Date(`${reportMonth}-01T12:00:00`).toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
+    document.getElementById("report-total").textContent = money(total);
+    document.getElementById("report-empty").hidden = total > 0n;
+  }
+
+  function selectReportMonth() {
+    const value = reportMonthInput.value;
+    const valid = /^\d{4}-(0[1-9]|1[0-2])$/.test(value) && !value.startsWith("0000");
+    setError(reportMonthInput, valid ? "" : "Выберите месяц");
+    if (!valid) return;
+    reportMonth = value;
+    renderReport();
   }
 
   function renderChart() {
@@ -145,6 +171,7 @@
       fragment.append(row);
     }
     list.replaceChildren(fragment);
+    renderReport();
     renderChart();
   }
 
@@ -198,6 +225,8 @@
     renderChart();
   });
 
+  reportMonthInput.addEventListener("input", selectReportMonth);
+  reportMonthInput.addEventListener("change", selectReportMonth);
   searchInput.addEventListener("input", render);
   filterCategory.addEventListener("change", render);
   resetFilters.addEventListener("click", () => {
@@ -211,11 +240,13 @@
     searchInput.value = "";
     filterCategory.value = "";
     resetChartPeriod();
+    resetReportMonth();
     render();
   });
   searchInput.value = "";
   filterCategory.value = "";
   resetChartPeriod();
+  resetReportMonth();
   dateInput.value = localDay(new Date());
   render();
   // Refresh the month total when returning to an open page or crossing midnight.

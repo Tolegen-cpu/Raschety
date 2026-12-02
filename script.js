@@ -89,6 +89,17 @@
       now.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
     document.getElementById("limit-saved").textContent = !limitsReadable ? "Недоступен" :
       limits[month] ? money(limits[month]) : "Не задан";
+    const total = expenses.filter(item => item.date.slice(0, 7) === month)
+      .reduce((sum, item) => sum + BigInt(item.amount), 0n);
+    const remaining = storageReadable && limitsReadable && limits[month] ?
+      BigInt(limits[month]) - total : null;
+    document.getElementById("limit-spent").textContent = storageReadable ? money(total) : "Недоступно";
+    document.getElementById("limit-remaining").textContent = remaining === null ? "—" : money(remaining);
+    const warning = document.getElementById("limit-overspent");
+    const overspent = remaining !== null && remaining < 0n;
+    warning.hidden = !overspent;
+    warning.textContent = overspent ? `Перерасход: ${money(-remaining)}` : "";
+    document.getElementById("limit-calculation-error").hidden = storageReadable;
   }
 
   document.getElementById("limit-form").addEventListener("submit", event => {

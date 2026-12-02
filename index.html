@@ -48,6 +48,12 @@
       <h2 id="limit-title">Лимит месяца</h2>
       <p id="limit-month-label" class="chart-note"></p>
       <p class="limit-saved">Лимит: <strong id="limit-saved" aria-live="polite">Не задан</strong></p>
+      <div class="limit-summary" role="status">
+        <p>Потрачено: <strong id="limit-spent">0 ₸</strong></p>
+        <p>Осталось: <strong id="limit-remaining">—</strong></p>
+        <p id="limit-overspent" class="error" hidden></p>
+        <p id="limit-calculation-error" class="error" hidden>Не удалось прочитать траты. Расчёт недоступен. Обновите страницу после устранения ошибки хранилища.</p>
+      </div>
       <form id="limit-form" novalidate>
         <div class="field">
           <label for="monthly-limit">Лимит, ₸</label>

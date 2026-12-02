@@ -69,32 +69,32 @@
     <header class="mb-[26px] text-primary"><p class="m-0 eyebrow text-label tracking-[.1em] text-secondary uppercase">Личный учёт</p><h1 class="my-2 text-headline tracking-[-.04em]">Мои расходы</h1></header>
     <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5" aria-labelledby="form-title">
       <h2 id="form-title" class="m-0 mb-5 text-title">Добавить трату</h2>
-      <form class="text-legacy-on-surface" id="expense-form" novalidate>
-        <div class="fields text-legacy-on-surface">
-          <div class="field text-legacy-on-surface">
-            <label for="amount">Сумма, ₸</label>
-            <input id="amount" name="amount" type="text" inputmode="numeric" placeholder="Например, 5 000" required aria-describedby="amount-error">
-            <p id="amount-error" class="m-0 error" aria-live="polite"></p>
+      <form class="text-on-surface" id="expense-form" novalidate>
+        <div class="fields text-on-surface grid grid-cols-[1fr_1fr] gap-y-4 gap-x-5 [@media(max-width:520px)]:grid-cols-[minmax(0,1fr)]">
+          <div class="field text-on-surface min-w-0">
+            <label class="block mb-2 text-body-small font-semibold text-on-surface" for="amount">Сумма, ₸</label>
+            <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="amount" name="amount" type="text" inputmode="numeric" placeholder="Например, 5 000" required aria-describedby="amount-error">
+            <p id="amount-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
           </div>
-          <div class="field text-legacy-on-surface">
-            <label for="category">Категория</label>
-            <select id="category" name="category" required aria-describedby="category-error">
+          <div class="field text-on-surface min-w-0">
+            <label class="block mb-2 text-body-small font-semibold text-on-surface" for="category">Категория</label>
+            <select class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="category" name="category" required aria-describedby="category-error">
               <option>Еда</option><option>Транспорт</option><option>Дом</option><option>Другое</option>
             </select>
-            <p id="category-error" class="m-0 error" aria-live="polite"></p>
+            <p id="category-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
           </div>
-          <div class="field text-legacy-on-surface">
-            <label for="date">Дата</label>
-            <input id="date" name="date" type="date" required aria-describedby="date-error">
-            <p id="date-error" class="m-0 error" aria-live="polite"></p>
+          <div class="field text-on-surface min-w-0">
+            <label class="block mb-2 text-body-small font-semibold text-on-surface" for="date">Дата</label>
+            <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="date" name="date" type="date" required aria-describedby="date-error">
+            <p id="date-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
           </div>
-          <div class="field comment-field text-legacy-on-surface">
-            <label for="comment">Комментарий <span class="optional">· необязательно</span></label>
-            <textarea id="comment" name="comment" rows="2" placeholder="На что потратили?"></textarea>
+          <div class="field comment-field text-on-surface min-w-0 col-span-full">
+            <label class="block mb-2 text-body-small font-semibold text-on-surface" for="comment">Комментарий <span class="optional font-normal text-on-surface-variant">· необязательно</span></label>
+            <textarea class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed resize-y" id="comment" name="comment" rows="2" placeholder="На что потратили?"></textarea>
           </div>
         </div>
         <button type="submit">Добавить</button>
-        <p class="m-0" id="status" role="status"></p>
+        <p class="mt-3 text-body-small text-on-surface empty:hidden m-0" id="status" role="status"></p>
       </form>
     </section>
     <section class="summary flex items-center justify-between gap-4 px-[26px] py-[26px] mt-[22px] mb-8 rounded-md-lg bg-primary-container text-on-primary-container [@media(max-width:520px)]:flex-wrap [@media(max-width:520px)]:p-5" aria-labelledby="summary-title">
@@ -108,8 +108,8 @@
       <div class="limit-summary grid gap-2 mb-5 [overflow-wrap:anywhere]" role="status">
         <p class="m-0">Потрачено: <strong id="limit-spent">0 ₸</strong></p>
         <p class="m-0">Осталось: <strong id="limit-remaining">—</strong></p>
-        <p id="limit-overspent" class="m-0 error" hidden></p>
-        <p id="limit-calculation-error" class="m-0 error" hidden>Не удалось прочитать траты. Расчёт недоступен. Обновите страницу после устранения ошибки хранилища.</p>
+        <p id="limit-overspent" class="m-0 error mt-[6px] text-label text-error empty:hidden" hidden></p>
+        <p id="limit-calculation-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" hidden>Не удалось прочитать траты. Расчёт недоступен. Обновите страницу после устранения ошибки хранилища.</p>
       </div>
       <section id="limit-chart" class="limit-chart mb-6" aria-labelledby="limit-chart-title">
         <h3 id="limit-chart-title" class="m-0 mb-4 text-body">Расходы по категориям</h3>
@@ -117,22 +117,22 @@
         <ul class="grid gap-4 list-none p-0 m-0" id="limit-category-bars" aria-label="Расходы текущего месяца по категориям"></ul>
         <p class="m-0 chart-note text-body-small text-on-surface-variant chart-caption mt-[18px] mb-0">Все категории за месяц, независимо от поиска</p>
       </section>
-      <form class="text-legacy-on-surface" id="limit-form" novalidate>
-        <div class="field text-legacy-on-surface">
-          <label for="monthly-limit">Лимит, ₸</label>
-          <input id="monthly-limit" type="text" inputmode="numeric" placeholder="Например, 80 000" required aria-describedby="monthly-limit-error">
-          <p id="monthly-limit-error" class="m-0 error" aria-live="polite"></p>
+      <form class="text-on-surface" id="limit-form" novalidate>
+        <div class="field text-on-surface min-w-0">
+          <label class="block mb-2 text-body-small font-semibold text-on-surface" for="monthly-limit">Лимит, ₸</label>
+          <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="monthly-limit" type="text" inputmode="numeric" placeholder="Например, 80 000" required aria-describedby="monthly-limit-error">
+          <p id="monthly-limit-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
         </div>
         <button id="save-limit" type="submit">Сохранить</button>
-        <p class="m-0" id="limit-status" role="status"></p>
+        <p class="mt-3 text-body-small text-on-surface empty:hidden [overflow-wrap:anywhere] m-0" id="limit-status" role="status"></p>
       </form>
     </section>
     <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 monthly-report mb-7" aria-labelledby="report-title">
       <h2 id="report-title" class="m-0 mb-5 text-title">Отчёт за месяц</h2>
-      <div class="field text-legacy-on-surface">
-        <label for="report-month">Месяц</label>
-        <input id="report-month" type="month" required aria-describedby="report-month-error">
-        <p id="report-month-error" class="m-0 error" aria-live="polite"></p>
+      <div class="field text-on-surface min-w-0">
+        <label class="block mb-2 text-body-small font-semibold text-on-surface" for="report-month">Месяц</label>
+        <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="report-month" type="month" required aria-describedby="report-month-error">
+        <p id="report-month-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
       </div>
       <div class="report-result grid gap-2 mt-5 [overflow-wrap:anywhere]" role="status">
         <p class="m-0" id="report-month-label"></p>
@@ -143,17 +143,17 @@
     <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 chart mb-7" aria-labelledby="chart-title">
       <h2 id="chart-title" class="m-0 mb-5 text-title">График расходов</h2>
       <p class="m-0 chart-note text-body-small text-on-surface-variant mb-[18px]">Все категории, независимо от поиска</p>
-      <form class="text-legacy-on-surface" id="chart-form" novalidate>
-        <div class="fields text-legacy-on-surface">
-          <div class="field text-legacy-on-surface">
-            <label for="chart-start">С даты</label>
-            <input id="chart-start" type="date" required aria-describedby="chart-start-error">
-            <p id="chart-start-error" class="m-0 error" aria-live="polite"></p>
+      <form class="text-on-surface" id="chart-form" novalidate>
+        <div class="fields text-on-surface grid grid-cols-[1fr_1fr] gap-y-4 gap-x-5 [@media(max-width:520px)]:grid-cols-[minmax(0,1fr)]">
+          <div class="field text-on-surface min-w-0">
+            <label class="block mb-2 text-body-small font-semibold text-on-surface" for="chart-start">С даты</label>
+            <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="chart-start" type="date" required aria-describedby="chart-start-error">
+            <p id="chart-start-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
           </div>
-          <div class="field text-legacy-on-surface">
-            <label for="chart-end">По дату</label>
-            <input id="chart-end" type="date" required aria-describedby="chart-end-error">
-            <p id="chart-end-error" class="m-0 error" aria-live="polite"></p>
+          <div class="field text-on-surface min-w-0">
+            <label class="block mb-2 text-body-small font-semibold text-on-surface" for="chart-end">По дату</label>
+            <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="chart-end" type="date" required aria-describedby="chart-end-error">
+            <p id="chart-end-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
           </div>
         </div>
         <button type="submit">Показать</button>
@@ -168,14 +168,14 @@
     </section>
     <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 filters mb-7" aria-labelledby="filter-title">
       <h2 id="filter-title" class="m-0 mb-5 text-title">Поиск и фильтр</h2>
-      <div class="fields text-legacy-on-surface">
-        <div class="field text-legacy-on-surface">
-          <label for="expense-search">Поиск по комментарию</label>
-          <input id="expense-search" type="search" placeholder="Например, продукты" aria-controls="expense-list">
+      <div class="fields text-on-surface grid grid-cols-[1fr_1fr] gap-y-4 gap-x-5 [@media(max-width:520px)]:grid-cols-[minmax(0,1fr)]">
+        <div class="field text-on-surface min-w-0">
+          <label class="block mb-2 text-body-small font-semibold text-on-surface" for="expense-search">Поиск по комментарию</label>
+          <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="expense-search" type="search" placeholder="Например, продукты" aria-controls="expense-list">
         </div>
-        <div class="field text-legacy-on-surface">
-          <label for="filter-category">Категория</label>
-          <select id="filter-category" aria-controls="expense-list">
+        <div class="field text-on-surface min-w-0">
+          <label class="block mb-2 text-body-small font-semibold text-on-surface" for="filter-category">Категория</label>
+          <select class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="filter-category" aria-controls="expense-list">
             <option value="">Все категории</option>
             <option>Еда</option><option>Транспорт</option><option>Дом</option><option>Другое</option>
           </select>

@@ -54,6 +54,12 @@
         <p id="limit-overspent" class="error" hidden></p>
         <p id="limit-calculation-error" class="error" hidden>Не удалось прочитать траты. Расчёт недоступен. Обновите страницу после устранения ошибки хранилища.</p>
       </div>
+      <section id="limit-chart" class="limit-chart" aria-labelledby="limit-chart-title">
+        <h3 id="limit-chart-title">Расходы по категориям</h3>
+        <p id="limit-chart-empty" class="chart-note">В этом месяце пока нет трат</p>
+        <ul id="limit-category-bars" aria-label="Расходы текущего месяца по категориям"></ul>
+        <p class="chart-note chart-caption">Все категории за месяц, независимо от поиска</p>
+      </section>
       <form id="limit-form" novalidate>
         <div class="field">
           <label for="monthly-limit">Лимит, ₸</label>

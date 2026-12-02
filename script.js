@@ -100,6 +100,45 @@
     warning.hidden = !overspent;
     warning.textContent = overspent ? `Перерасход: ${money(-remaining)}` : "";
     document.getElementById("limit-calculation-error").hidden = storageReadable;
+    renderLimitChart(month);
+  }
+
+  function renderLimitChart(month) {
+    const bars = document.getElementById("limit-category-bars");
+    document.getElementById("limit-chart").hidden = !storageReadable;
+    if (!storageReadable) {
+      bars.replaceChildren();
+      return;
+    }
+    const totals = new Map(categories.map(category => [category, 0n]));
+    for (const item of expenses) {
+      if (item.date.slice(0, 7) !== month) continue;
+      totals.set(item.category, totals.get(item.category) + BigInt(item.amount));
+    }
+    const maximum = [...totals.values()].reduce((max, amount) => amount > max ? amount : max, 0n);
+    document.getElementById("limit-chart-empty").hidden = maximum > 0n;
+    const fragment = document.createDocumentFragment();
+    for (const [category, amount] of totals) {
+      const row = document.createElement("li");
+      row.className = "chart-row";
+      const label = document.createElement("div");
+      label.className = "chart-label";
+      const name = document.createElement("span");
+      name.textContent = category;
+      const sum = document.createElement("strong");
+      sum.textContent = money(amount);
+      label.append(name, sum);
+      const track = document.createElement("div");
+      track.className = "chart-track";
+      track.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("div");
+      fill.className = "chart-fill";
+      fill.style.width = maximum > 0n ? `${Number(amount * 10000n / maximum) / 100}%` : "0%";
+      track.append(fill);
+      row.append(label, track);
+      fragment.append(row);
+    }
+    bars.replaceChildren(fragment);
   }
 
   document.getElementById("limit-form").addEventListener("submit", event => {

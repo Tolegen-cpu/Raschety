@@ -38,6 +38,9 @@ button:hover { background: #194b35; }
 .monthly-limit { margin-bottom: 28px; }
 .limit-saved { margin-bottom: 20px; overflow-wrap: anywhere; }
 .limit-summary { display: grid; gap: 8px; margin-bottom: 20px; overflow-wrap: anywhere; }
+.limit-chart { margin-bottom: 24px; }
+.limit-chart h3 { font-size: 16px; margin: 0 0 16px; }
+#limit-category-bars { display: grid; gap: 16px; list-style: none; padding: 0; margin: 0; }
 #limit-status { margin-top: 12px; font-size: 14px; overflow-wrap: anywhere; }
 #limit-status:empty { display: none; }
 button:disabled { background: #66756e; cursor: not-allowed; }

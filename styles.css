@@ -1,10 +1,2 @@
 * { box-sizing: border-box; }
-button { font: inherit; min-height: 48px; border-radius: 9px; }
-button { margin-top: 20px; border: 0; padding: 12px 25px; background: #246247; color: #fff; font-weight: 600; cursor: pointer; }
-button:hover { background: #194b35; }
-button:focus-visible { outline: 3px solid #83b69a; outline-offset: 3px; }
-button:disabled { background: #66756e; cursor: not-allowed; }
 [hidden] { display: none !important; }
-@media (max-width: 520px) {
-  button { width: 100%; }
-}

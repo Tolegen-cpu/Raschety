@@ -11,13 +11,56 @@
     @import "tailwindcss/theme.css" layer(theme);
     @import "tailwindcss/utilities.css" layer(utilities);
 
-    @theme { }
+    @theme {
+      --color-primary: #7c203a;
+      --color-on-primary: #ffffff;
+      --color-primary-container: #ffdadf;
+      --color-on-primary-container: #3b0718;
+      --color-secondary: #74565e;
+      --color-on-secondary: #ffffff;
+      --color-secondary-container: #ffdae2;
+      --color-on-secondary-container: #2b151c;
+      --color-surface: #fff8f7;
+      --color-surface-container-lowest: #ffffff;
+      --color-surface-container: #f5e6e8;
+      --color-on-surface: #24191c;
+      --color-on-surface-variant: #554247;
+      --color-outline: #877277;
+      --color-outline-variant: #d9c1c7;
+      --color-error: #ba1a1a;
+      --color-on-error: #ffffff;
+      --color-error-container: #ffdad6;
+      --color-on-error-container: #410002;
+      /* Прежний цвет ещё не перенесённых блоков; убрать после их переноса. */
+      --color-legacy-on-surface: #20352e;
+
+      --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --text-display: 57px;
+      --text-display--line-height: 64px;
+      --text-headline: clamp(30px, 6vw, 40px);
+      --text-headline--line-height: normal;
+      --text-title: 19px;
+      --text-title--line-height: normal;
+      --text-body: 16px;
+      --text-body--line-height: normal;
+      --text-label: 13px;
+      --text-label--line-height: normal;
+
+      --radius-md-xs: 4px;
+      --radius-md-sm: 8px;
+      --radius-md-md: 12px;
+      --radius-md-lg: 16px;
+      --radius-md-xl: 28px;
+      --shadow-level-1: 0 1px 2px color-mix(in srgb, var(--color-on-surface) 30%, transparent), 0 1px 3px 1px color-mix(in srgb, var(--color-on-surface) 15%, transparent);
+      --shadow-level-2: 0 1px 2px color-mix(in srgb, var(--color-on-surface) 30%, transparent), 0 2px 6px 2px color-mix(in srgb, var(--color-on-surface) 15%, transparent);
+      --shadow-level-3: 0 1px 3px color-mix(in srgb, var(--color-on-surface) 30%, transparent), 0 4px 8px 3px color-mix(in srgb, var(--color-on-surface) 15%, transparent);
+    }
   </style>
   <script src="script.js" defer></script>
 </head>
-<body>
-  <main>
-    <header><p class="eyebrow">Личный учёт</p><h1>Мои расходы</h1></header>
+<body class="m-0 bg-surface font-body text-on-surface [font-synthesis:none]">
+  <main class="mx-auto my-[44px] w-[min(100%_-_32px,760px)] text-legacy-on-surface [@media(max-width:520px)]:my-[26px]">
+    <header class="mb-[26px] text-primary"><p class="eyebrow text-label tracking-[.1em] text-secondary uppercase">Личный учёт</p><h1 class="my-2 text-headline tracking-[-.04em]">Мои расходы</h1></header>
     <section class="card" aria-labelledby="form-title">
       <h2 id="form-title">Добавить трату</h2>
       <form id="expense-form" novalidate>

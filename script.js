@@ -120,19 +120,20 @@
     const fragment = document.createDocumentFragment();
     for (const [category, amount] of totals) {
       const row = document.createElement("li");
-      row.className = "chart-row";
+      row.className = "chart-row min-w-0";
       const label = document.createElement("div");
-      label.className = "chart-label";
+      label.className = "chart-label flex flex-wrap justify-between gap-x-4 gap-y-1 mb-[7px]";
       const name = document.createElement("span");
       name.textContent = category;
       const sum = document.createElement("strong");
+      sum.className = "min-w-0 [overflow-wrap:anywhere]";
       sum.textContent = money(amount);
       label.append(name, sum);
       const track = document.createElement("div");
-      track.className = "chart-track";
+      track.className = "chart-track h-[14px] rounded-md-sm bg-surface-container overflow-hidden";
       track.setAttribute("aria-hidden", "true");
       const fill = document.createElement("div");
-      fill.className = "chart-fill";
+      fill.className = "chart-fill h-full rounded-[inherit] bg-primary";
       fill.style.width = maximum > 0n ? `${Number(amount * 10000n / maximum) / 100}%` : "0%";
       track.append(fill);
       row.append(label, track);
@@ -224,20 +225,21 @@
     const fragment = document.createDocumentFragment();
     for (const [day, amount] of [...days].sort(([a], [b]) => a.localeCompare(b))) {
       const row = document.createElement("li");
-      row.className = "chart-row";
+      row.className = "chart-row min-w-0";
       const label = document.createElement("div");
-      label.className = "chart-label";
+      label.className = "chart-label flex flex-wrap justify-between gap-x-4 gap-y-1 mb-[7px]";
       const date = document.createElement("time");
       date.dateTime = day;
       date.textContent = displayDate(day);
       const sum = document.createElement("strong");
+      sum.className = "min-w-0 [overflow-wrap:anywhere]";
       sum.textContent = money(amount);
       label.append(date, sum);
       const track = document.createElement("div");
-      track.className = "chart-track";
+      track.className = "chart-track h-[14px] rounded-md-sm bg-surface-container overflow-hidden";
       track.setAttribute("aria-hidden", "true");
       const fill = document.createElement("div");
-      fill.className = "chart-fill";
+      fill.className = "chart-fill h-full rounded-[inherit] bg-primary";
       // Scale with integers before converting a bounded percentage to Number.
       fill.style.width = `${Number(amount * 10000n / maximum) / 100}%`;
       track.append(fill);
@@ -271,21 +273,21 @@
     emptyState.textContent = filtering ? "Ничего не найдено" : "Пока нет трат";
     for (const { item } of ordered) {
       const row = document.createElement("li");
-      row.className = "card expense";
+      row.className = "card expense border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2";
       const category = document.createElement("span");
-      category.className = "expense-category";
+      category.className = "expense-category font-semibold";
       category.textContent = item.category;
       const amount = document.createElement("span");
-      amount.className = "expense-amount";
+      amount.className = "expense-amount font-bold text-right [overflow-wrap:anywhere] max-w-[220px] [@media(max-width:520px)]:max-w-[160px]";
       amount.textContent = money(item.amount);
       const date = document.createElement("time");
-      date.className = "expense-date";
+      date.className = "expense-date text-body-small text-on-surface-variant";
       date.dateTime = item.date;
       date.textContent = new Date(`${item.date}T12:00:00`).toLocaleDateString("ru-RU");
       row.append(category, amount, date);
       if (item.comment) {
         const comment = document.createElement("p");
-        comment.className = "expense-comment";
+        comment.className = "expense-comment m-0 col-span-full whitespace-pre-wrap [overflow-wrap:anywhere] leading-[1.5]";
         comment.textContent = item.comment;
         row.append(comment);
       }

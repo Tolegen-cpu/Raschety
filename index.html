@@ -41,6 +41,12 @@
       --text-headline--line-height: normal;
       --text-title: 19px;
       --text-title--line-height: normal;
+      --text-title-small: 15px;
+      --text-title-small--line-height: normal;
+      --text-headline-small: clamp(24px, 5vw, 32px);
+      --text-headline-small--line-height: normal;
+      --text-body-small: 14px;
+      --text-body-small--line-height: normal;
       --text-body: 16px;
       --text-body--line-height: normal;
       --text-label: 13px;
@@ -60,114 +66,114 @@
 </head>
 <body class="m-0 bg-surface font-body text-on-surface [font-synthesis:none]">
   <main class="mx-auto my-[44px] w-[min(100%_-_32px,760px)] text-legacy-on-surface [@media(max-width:520px)]:my-[26px]">
-    <header class="mb-[26px] text-primary"><p class="eyebrow text-label tracking-[.1em] text-secondary uppercase">Личный учёт</p><h1 class="my-2 text-headline tracking-[-.04em]">Мои расходы</h1></header>
-    <section class="card" aria-labelledby="form-title">
-      <h2 id="form-title">Добавить трату</h2>
-      <form id="expense-form" novalidate>
-        <div class="fields">
-          <div class="field">
+    <header class="mb-[26px] text-primary"><p class="m-0 eyebrow text-label tracking-[.1em] text-secondary uppercase">Личный учёт</p><h1 class="my-2 text-headline tracking-[-.04em]">Мои расходы</h1></header>
+    <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5" aria-labelledby="form-title">
+      <h2 id="form-title" class="m-0 mb-5 text-title">Добавить трату</h2>
+      <form class="text-legacy-on-surface" id="expense-form" novalidate>
+        <div class="fields text-legacy-on-surface">
+          <div class="field text-legacy-on-surface">
             <label for="amount">Сумма, ₸</label>
             <input id="amount" name="amount" type="text" inputmode="numeric" placeholder="Например, 5 000" required aria-describedby="amount-error">
-            <p id="amount-error" class="error" aria-live="polite"></p>
+            <p id="amount-error" class="m-0 error" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="field text-legacy-on-surface">
             <label for="category">Категория</label>
             <select id="category" name="category" required aria-describedby="category-error">
               <option>Еда</option><option>Транспорт</option><option>Дом</option><option>Другое</option>
             </select>
-            <p id="category-error" class="error" aria-live="polite"></p>
+            <p id="category-error" class="m-0 error" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="field text-legacy-on-surface">
             <label for="date">Дата</label>
             <input id="date" name="date" type="date" required aria-describedby="date-error">
-            <p id="date-error" class="error" aria-live="polite"></p>
+            <p id="date-error" class="m-0 error" aria-live="polite"></p>
           </div>
-          <div class="field comment-field">
+          <div class="field comment-field text-legacy-on-surface">
             <label for="comment">Комментарий <span class="optional">· необязательно</span></label>
             <textarea id="comment" name="comment" rows="2" placeholder="На что потратили?"></textarea>
           </div>
         </div>
         <button type="submit">Добавить</button>
-        <p id="status" role="status"></p>
+        <p class="m-0" id="status" role="status"></p>
       </form>
     </section>
-    <section class="summary" aria-labelledby="summary-title">
-      <div><h2 id="summary-title">За текущий месяц</h2><p id="month-label"></p></div>
-      <strong id="month-total" aria-live="polite">0 ₸</strong>
+    <section class="summary flex items-center justify-between gap-4 px-[26px] py-[26px] mt-[22px] mb-8 rounded-md-lg bg-primary-container text-on-primary-container [@media(max-width:520px)]:flex-wrap [@media(max-width:520px)]:p-5" aria-labelledby="summary-title">
+      <div><h2 id="summary-title" class="m-0 mb-[5px] text-title-small">За текущий месяц</h2><p id="month-label" class="m-0 text-body-small text-on-primary-container"></p></div>
+      <strong class="text-headline-small text-right [overflow-wrap:anywhere]" id="month-total" aria-live="polite">0 ₸</strong>
     </section>
-    <section class="card monthly-limit" aria-labelledby="limit-title">
-      <h2 id="limit-title">Лимит месяца</h2>
-      <p id="limit-month-label" class="chart-note"></p>
-      <p class="limit-saved">Лимит: <strong id="limit-saved" aria-live="polite">Не задан</strong></p>
-      <div class="limit-summary" role="status">
-        <p>Потрачено: <strong id="limit-spent">0 ₸</strong></p>
-        <p>Осталось: <strong id="limit-remaining">—</strong></p>
-        <p id="limit-overspent" class="error" hidden></p>
-        <p id="limit-calculation-error" class="error" hidden>Не удалось прочитать траты. Расчёт недоступен. Обновите страницу после устранения ошибки хранилища.</p>
+    <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 monthly-limit mb-7" aria-labelledby="limit-title">
+      <h2 id="limit-title" class="m-0 mb-5 text-title">Лимит месяца</h2>
+      <p id="limit-month-label" class="m-0 chart-note text-body-small text-on-surface-variant mb-[18px]"></p>
+      <p class="m-0 limit-saved mb-5 [overflow-wrap:anywhere]">Лимит: <strong id="limit-saved" aria-live="polite">Не задан</strong></p>
+      <div class="limit-summary grid gap-2 mb-5 [overflow-wrap:anywhere]" role="status">
+        <p class="m-0">Потрачено: <strong id="limit-spent">0 ₸</strong></p>
+        <p class="m-0">Осталось: <strong id="limit-remaining">—</strong></p>
+        <p id="limit-overspent" class="m-0 error" hidden></p>
+        <p id="limit-calculation-error" class="m-0 error" hidden>Не удалось прочитать траты. Расчёт недоступен. Обновите страницу после устранения ошибки хранилища.</p>
       </div>
-      <section id="limit-chart" class="limit-chart" aria-labelledby="limit-chart-title">
-        <h3 id="limit-chart-title">Расходы по категориям</h3>
-        <p id="limit-chart-empty" class="chart-note">В этом месяце пока нет трат</p>
-        <ul id="limit-category-bars" aria-label="Расходы текущего месяца по категориям"></ul>
-        <p class="chart-note chart-caption">Все категории за месяц, независимо от поиска</p>
+      <section id="limit-chart" class="limit-chart mb-6" aria-labelledby="limit-chart-title">
+        <h3 id="limit-chart-title" class="m-0 mb-4 text-body">Расходы по категориям</h3>
+        <p id="limit-chart-empty" class="m-0 chart-note text-body-small text-on-surface-variant mb-[18px]">В этом месяце пока нет трат</p>
+        <ul class="grid gap-4 list-none p-0 m-0" id="limit-category-bars" aria-label="Расходы текущего месяца по категориям"></ul>
+        <p class="m-0 chart-note text-body-small text-on-surface-variant chart-caption mt-[18px] mb-0">Все категории за месяц, независимо от поиска</p>
       </section>
-      <form id="limit-form" novalidate>
-        <div class="field">
+      <form class="text-legacy-on-surface" id="limit-form" novalidate>
+        <div class="field text-legacy-on-surface">
           <label for="monthly-limit">Лимит, ₸</label>
           <input id="monthly-limit" type="text" inputmode="numeric" placeholder="Например, 80 000" required aria-describedby="monthly-limit-error">
-          <p id="monthly-limit-error" class="error" aria-live="polite"></p>
+          <p id="monthly-limit-error" class="m-0 error" aria-live="polite"></p>
         </div>
         <button id="save-limit" type="submit">Сохранить</button>
-        <p id="limit-status" role="status"></p>
+        <p class="m-0" id="limit-status" role="status"></p>
       </form>
     </section>
-    <section class="card monthly-report" aria-labelledby="report-title">
-      <h2 id="report-title">Отчёт за месяц</h2>
-      <div class="field">
+    <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 monthly-report mb-7" aria-labelledby="report-title">
+      <h2 id="report-title" class="m-0 mb-5 text-title">Отчёт за месяц</h2>
+      <div class="field text-legacy-on-surface">
         <label for="report-month">Месяц</label>
         <input id="report-month" type="month" required aria-describedby="report-month-error">
-        <p id="report-month-error" class="error" aria-live="polite"></p>
+        <p id="report-month-error" class="m-0 error" aria-live="polite"></p>
       </div>
-      <div class="report-result" role="status">
-        <p id="report-month-label"></p>
-        <p>Итого: <strong id="report-total">0 ₸</strong></p>
-        <p id="report-empty" class="empty">За этот месяц нет трат</p>
+      <div class="report-result grid gap-2 mt-5 [overflow-wrap:anywhere]" role="status">
+        <p class="m-0" id="report-month-label"></p>
+        <p class="m-0">Итого: <strong id="report-total">0 ₸</strong></p>
+        <p id="report-empty" class="m-0 empty text-center text-on-surface-variant">За этот месяц нет трат</p>
       </div>
     </section>
-    <section class="card chart" aria-labelledby="chart-title">
-      <h2 id="chart-title">График расходов</h2>
-      <p class="chart-note">Все категории, независимо от поиска</p>
-      <form id="chart-form" novalidate>
-        <div class="fields">
-          <div class="field">
+    <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 chart mb-7" aria-labelledby="chart-title">
+      <h2 id="chart-title" class="m-0 mb-5 text-title">График расходов</h2>
+      <p class="m-0 chart-note text-body-small text-on-surface-variant mb-[18px]">Все категории, независимо от поиска</p>
+      <form class="text-legacy-on-surface" id="chart-form" novalidate>
+        <div class="fields text-legacy-on-surface">
+          <div class="field text-legacy-on-surface">
             <label for="chart-start">С даты</label>
             <input id="chart-start" type="date" required aria-describedby="chart-start-error">
-            <p id="chart-start-error" class="error" aria-live="polite"></p>
+            <p id="chart-start-error" class="m-0 error" aria-live="polite"></p>
           </div>
-          <div class="field">
+          <div class="field text-legacy-on-surface">
             <label for="chart-end">По дату</label>
             <input id="chart-end" type="date" required aria-describedby="chart-end-error">
-            <p id="chart-end-error" class="error" aria-live="polite"></p>
+            <p id="chart-end-error" class="m-0 error" aria-live="polite"></p>
           </div>
         </div>
         <button type="submit">Показать</button>
       </form>
-      <div class="chart-summary" role="status">
-        <p id="chart-period"></p>
-        <p>Итого за период: <strong id="chart-total">0 ₸</strong></p>
+      <div class="chart-summary grid gap-2 my-5 [overflow-wrap:anywhere]" role="status">
+        <p class="m-0" id="chart-period"></p>
+        <p class="m-0">Итого за период: <strong id="chart-total">0 ₸</strong></p>
       </div>
-      <p id="chart-empty" class="empty">За этот период нет трат</p>
-      <ul id="chart-bars" aria-label="Расходы по дням"></ul>
-      <p class="chart-note chart-caption">Показаны дни с расходами</p>
+      <p id="chart-empty" class="m-0 empty text-center text-on-surface-variant">За этот период нет трат</p>
+      <ul class="grid gap-4 list-none p-0 m-0" id="chart-bars" aria-label="Расходы по дням"></ul>
+      <p class="m-0 chart-note text-body-small text-on-surface-variant chart-caption mt-[18px] mb-0">Показаны дни с расходами</p>
     </section>
-    <section class="card filters" aria-labelledby="filter-title">
-      <h2 id="filter-title">Поиск и фильтр</h2>
-      <div class="fields">
-        <div class="field">
+    <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 filters mb-7" aria-labelledby="filter-title">
+      <h2 id="filter-title" class="m-0 mb-5 text-title">Поиск и фильтр</h2>
+      <div class="fields text-legacy-on-surface">
+        <div class="field text-legacy-on-surface">
           <label for="expense-search">Поиск по комментарию</label>
           <input id="expense-search" type="search" placeholder="Например, продукты" aria-controls="expense-list">
         </div>
-        <div class="field">
+        <div class="field text-legacy-on-surface">
           <label for="filter-category">Категория</label>
           <select id="filter-category" aria-controls="expense-list">
             <option value="">Все категории</option>
@@ -177,14 +183,14 @@
       </div>
       <button id="reset-filters" type="button">Сбросить</button>
     </section>
-    <section aria-labelledby="list-title">
-      <h2 id="list-title">Все траты</h2>
-      <div id="filter-summary" class="filter-summary" role="status" hidden>
-        <p id="filter-count"></p>
-        <p>Итого по фильтру: <strong id="filter-total">0 ₸</strong></p>
+    <section class="text-on-surface" aria-labelledby="list-title">
+      <h2 id="list-title" class="m-0 mb-5 text-title">Все траты</h2>
+      <div id="filter-summary" class="filter-summary grid gap-2 mb-4 [overflow-wrap:anywhere]" role="status" hidden>
+        <p class="m-0" id="filter-count"></p>
+        <p class="m-0">Итого по фильтру: <strong id="filter-total">0 ₸</strong></p>
       </div>
-      <p id="empty-state" class="card empty">Пока нет трат</p>
-      <ul id="expense-list" aria-label="Список трат"></ul>
+      <p id="empty-state" class="m-0 card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 empty text-center text-on-surface-variant">Пока нет трат</p>
+      <ul class="grid gap-3 list-none m-0 p-0" id="expense-list" aria-label="Список трат"></ul>
     </section>
   </main>
 </body>

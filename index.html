@@ -65,7 +65,7 @@
   <script src="script.js" defer></script>
 </head>
 <body class="m-0 bg-surface font-body text-on-surface [font-synthesis:none]">
-  <main class="mx-auto my-6 sm:my-10 w-[min(100%_-_32px,760px)] min-w-0 text-body text-on-surface [overflow-wrap:anywhere]">
+  <main class="mx-auto my-6 sm:my-10 w-[min(100%_-_32px,760px)] lg:w-[min(100%_-_64px,1120px)] min-w-0 text-body text-on-surface [overflow-wrap:anywhere]">
     <header class="mb-[26px] text-primary"><p class="m-0 eyebrow text-label tracking-[.1em] text-secondary uppercase">Личный учёт</p><h1 class="my-2 text-headline tracking-[-.04em]">Мои расходы</h1></header>
     <div class="grid grid-cols-1 gap-6 mb-7 md:grid-cols-2 md:items-start">
       <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-4 sm:p-6 min-w-0 text-on-surface shadow-level-1" aria-labelledby="form-title">
@@ -129,45 +129,47 @@
         </form>
       </section>
     </div>
-    <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-4 sm:p-6 min-w-0 text-on-surface shadow-level-1 monthly-report mb-7" aria-labelledby="report-title">
-      <h2 id="report-title" class="m-0 mb-5 text-title">Отчёт за месяц</h2>
-      <div class="field text-on-surface min-w-0">
-        <label class="block mb-2 text-body-small font-semibold text-on-surface" for="report-month">Месяц</label>
-        <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="report-month" type="month" required aria-describedby="report-month-error">
-        <p id="report-month-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
-      </div>
-      <div class="report-result grid gap-2 mt-5 [overflow-wrap:anywhere]" role="status">
-        <p class="m-0" id="report-month-label"></p>
-        <p class="m-0">Итого: <strong id="report-total">0 ₸</strong></p>
-        <p id="report-empty" class="m-0 empty text-center text-on-surface-variant">За этот месяц нет трат</p>
-      </div>
-    </section>
-    <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-4 sm:p-6 min-w-0 text-on-surface shadow-level-1 chart mb-7" aria-labelledby="chart-title">
-      <h2 id="chart-title" class="m-0 mb-5 text-title">График расходов</h2>
-      <p class="m-0 chart-note text-body-small text-on-surface-variant mb-[18px]">Все категории, независимо от поиска</p>
-      <form class="text-on-surface" id="chart-form" novalidate>
-        <div class="fields text-on-surface grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="field text-on-surface min-w-0">
-            <label class="block mb-2 text-body-small font-semibold text-on-surface" for="chart-start">С даты</label>
-            <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="chart-start" type="date" required aria-describedby="chart-start-error">
-            <p id="chart-start-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
-          </div>
-          <div class="field text-on-surface min-w-0">
-            <label class="block mb-2 text-body-small font-semibold text-on-surface" for="chart-end">По дату</label>
-            <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="chart-end" type="date" required aria-describedby="chart-end-error">
-            <p id="chart-end-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
-          </div>
+    <div class="grid grid-cols-1 gap-6 mb-7 lg:grid-cols-2 lg:items-start">
+      <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-4 sm:p-6 min-w-0 text-on-surface shadow-level-1 monthly-report" aria-labelledby="report-title">
+        <h2 id="report-title" class="m-0 mb-5 text-title">Отчёт за месяц</h2>
+        <div class="field text-on-surface min-w-0">
+          <label class="block mb-2 text-body-small font-semibold text-on-surface" for="report-month">Месяц</label>
+          <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="report-month" type="month" required aria-describedby="report-month-error">
+          <p id="report-month-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
         </div>
-        <button class="mt-5 min-h-12 min-w-11 rounded-md-xl border-0 px-[25px] py-3 font-body text-body font-semibold bg-primary text-on-primary shadow-level-1 cursor-pointer enabled:hover:bg-primary-hover enabled:hover:shadow-level-2 enabled:active:bg-primary-pressed enabled:active:shadow-level-1 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 disabled:bg-surface-container disabled:text-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed w-full sm:w-auto" type="submit">Показать</button>
-      </form>
-      <div class="chart-summary grid gap-2 my-5 [overflow-wrap:anywhere]" role="status">
-        <p class="m-0" id="chart-period"></p>
-        <p class="m-0">Итого за период: <strong id="chart-total">0 ₸</strong></p>
-      </div>
-      <p id="chart-empty" class="m-0 empty text-center text-on-surface-variant">За этот период нет трат</p>
-      <ul class="grid gap-4 list-none p-0 m-0" id="chart-bars" aria-label="Расходы по дням"></ul>
-      <p class="m-0 chart-note text-body-small text-on-surface-variant chart-caption mt-[18px] mb-0">Показаны дни с расходами</p>
-    </section>
+        <div class="report-result grid gap-2 mt-5 [overflow-wrap:anywhere]" role="status">
+          <p class="m-0" id="report-month-label"></p>
+          <p class="m-0">Итого: <strong id="report-total">0 ₸</strong></p>
+          <p id="report-empty" class="m-0 empty text-center text-on-surface-variant">За этот месяц нет трат</p>
+        </div>
+      </section>
+      <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-4 sm:p-6 min-w-0 text-on-surface shadow-level-1 chart" aria-labelledby="chart-title">
+        <h2 id="chart-title" class="m-0 mb-5 text-title">График расходов</h2>
+        <p class="m-0 chart-note text-body-small text-on-surface-variant mb-[18px]">Все категории, независимо от поиска</p>
+        <form class="text-on-surface" id="chart-form" novalidate>
+          <div class="fields text-on-surface grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="field text-on-surface min-w-0">
+              <label class="block mb-2 text-body-small font-semibold text-on-surface" for="chart-start">С даты</label>
+              <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="chart-start" type="date" required aria-describedby="chart-start-error">
+              <p id="chart-start-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
+            </div>
+            <div class="field text-on-surface min-w-0">
+              <label class="block mb-2 text-body-small font-semibold text-on-surface" for="chart-end">По дату</label>
+              <input class="block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-[11px] font-body text-body font-normal text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 aria-[invalid=true]:border-error disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed" id="chart-end" type="date" required aria-describedby="chart-end-error">
+              <p id="chart-end-error" class="m-0 error mt-[6px] text-label text-error empty:hidden" aria-live="polite"></p>
+            </div>
+          </div>
+          <button class="mt-5 min-h-12 min-w-11 rounded-md-xl border-0 px-[25px] py-3 font-body text-body font-semibold bg-primary text-on-primary shadow-level-1 cursor-pointer enabled:hover:bg-primary-hover enabled:hover:shadow-level-2 enabled:active:bg-primary-pressed enabled:active:shadow-level-1 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 disabled:bg-surface-container disabled:text-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed w-full sm:w-auto" type="submit">Показать</button>
+        </form>
+        <div class="chart-summary grid gap-2 my-5 [overflow-wrap:anywhere]" role="status">
+          <p class="m-0" id="chart-period"></p>
+          <p class="m-0">Итого за период: <strong id="chart-total">0 ₸</strong></p>
+        </div>
+        <p id="chart-empty" class="m-0 empty text-center text-on-surface-variant">За этот период нет трат</p>
+        <ul class="grid gap-4 list-none p-0 m-0" id="chart-bars" aria-label="Расходы по дням"></ul>
+        <p class="m-0 chart-note text-body-small text-on-surface-variant chart-caption mt-[18px] mb-0">Показаны дни с расходами</p>
+      </section>
+    </div>
     <section class="card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-4 sm:p-6 min-w-0 text-on-surface shadow-level-1 filters mb-7" aria-labelledby="filter-title">
       <h2 id="filter-title" class="m-0 mb-5 text-title">Поиск и фильтр</h2>
       <div class="fields text-on-surface grid grid-cols-1 sm:grid-cols-2 gap-4">

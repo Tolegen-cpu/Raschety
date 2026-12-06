@@ -273,12 +273,12 @@
     emptyState.textContent = filtering ? "Ничего не найдено" : "Пока нет трат";
     for (const { item } of ordered) {
       const row = document.createElement("li");
-      row.className = "card expense border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-[26px] text-on-surface shadow-level-1 [@media(max-width:520px)]:p-5 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2";
+      row.className = "card expense border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-4 sm:p-6 min-w-0 text-on-surface shadow-level-1 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2";
       const category = document.createElement("span");
       category.className = "expense-category font-semibold";
       category.textContent = item.category;
       const amount = document.createElement("span");
-      amount.className = "expense-amount font-bold text-right [overflow-wrap:anywhere] max-w-[220px] [@media(max-width:520px)]:max-w-[160px]";
+      amount.className = "expense-amount min-w-0 font-bold text-left sm:text-right [overflow-wrap:anywhere] sm:max-w-[220px]";
       amount.textContent = money(item.amount);
       const date = document.createElement("time");
       date.className = "expense-date text-body-small text-on-surface-variant";

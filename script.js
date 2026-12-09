@@ -1,6 +1,30 @@
 "use strict";
 
+// Запускает страницу учёта расходов.
 (() => {
+  // Показывает приветствие по времени и случайный совет.
+  function showGreeting() {
+    const hour = new Date().getHours();
+    const tips = [
+      "Записывайте траты каждый день.",
+      "Проверяйте расходы по категориям.",
+      "Задайте лимит на месяц.",
+      "Сравнивайте расходы разных месяцев.",
+      "Не забывайте записывать мелкие покупки."
+    ];
+    let greeting;
+    if (hour < 12) {
+      greeting = "Доброе утро";
+    } else if (hour < 18) {
+      greeting = "Добрый день";
+    } else {
+      greeting = "Добрый вечер";
+    }
+    document.getElementById("greeting").textContent = greeting;
+    document.getElementById("daily-tip").textContent = tips[Math.floor(Math.random() * tips.length)];
+  }
+
+  showGreeting();
   const storageKey = "personal-expenses-v1";
   const categories = ["Еда", "Транспорт", "Дом", "Другое"];
   const form = document.getElementById("expense-form");
@@ -24,15 +48,19 @@
   let limitMonth;
   let chartPeriod;
   let reportMonth;
+  // Форматирует сумму в тенге.
   const money = value => `${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₸`;
+  // Форматирует местную дату.
   const localDay = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
+  // Проверяет корректность даты.
   function validDate(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) return false;
     const date = new Date(`${value}T12:00:00`);
     return Number.isFinite(date.getTime()) && localDay(date) === value;
   }
 
+  // Проверяет данные траты.
   function validExpense(item) {
     return item && Number.isSafeInteger(item.amount) && item.amount > 0 &&
       categories.includes(item.category) && validDate(item.date) && typeof item.comment === "string";
@@ -52,6 +80,7 @@
     status.textContent = "Не удалось прочитать сохранённые траты. Проверьте доступ к хранилищу и обновите страницу.";
   }
 
+  // Показывает ошибку поля.
   function setError(input, message) {
     document.getElementById(`${input.id}-error`).textContent = message;
     input.setAttribute("aria-invalid", String(Boolean(message)));
@@ -76,6 +105,7 @@
     document.getElementById("save-limit").disabled = true;
   }
 
+  // Обновляет сведения о месячном лимите.
   function renderLimit() {
     const now = new Date();
     const month = localDay(now).slice(0, 7);
@@ -103,6 +133,7 @@
     renderLimitChart(month);
   }
 
+  // Показывает расходы по категориям за месяц.
   function renderLimitChart(month) {
     const bars = document.getElementById("limit-category-bars");
     document.getElementById("limit-chart").hidden = !storageReadable;
@@ -142,6 +173,7 @@
     bars.replaceChildren(fragment);
   }
 
+  // Проверяет и сохраняет месячный лимит.
   document.getElementById("limit-form").addEventListener("submit", event => {
     event.preventDefault();
     // Do not save a draft from the previous month into the new month.
@@ -173,6 +205,7 @@
     limitStatus.textContent = "Лимит сохранён";
   });
 
+  // Устанавливает начальный период графика.
   function resetChartPeriod() {
     const today = localDay(new Date());
     chartPeriod = { start: `${today.slice(0, 7)}-01`, end: today };
@@ -182,12 +215,14 @@
     setError(chartEnd, "");
   }
 
+  // Выбирает текущий месяц отчёта.
   function resetReportMonth() {
     reportMonth = localDay(new Date()).slice(0, 7);
     reportMonthInput.value = reportMonth;
     setError(reportMonthInput, "");
   }
 
+  // Обновляет месячный отчёт.
   function renderReport() {
     const total = expenses.filter(item => item.date.slice(0, 7) === reportMonth)
       .reduce((sum, item) => sum + BigInt(item.amount), 0n);
@@ -197,6 +232,7 @@
     document.getElementById("report-empty").hidden = total > 0n;
   }
 
+  // Проверяет и выбирает месяц отчёта.
   function selectReportMonth() {
     const value = reportMonthInput.value;
     const valid = /^\d{4}-(0[1-9]|1[0-2])$/.test(value) && !value.startsWith("0000");
@@ -206,6 +242,7 @@
     renderReport();
   }
 
+  // Обновляет график расходов по дням.
   function renderChart() {
     const days = new Map();
     let total = 0n;
@@ -217,6 +254,7 @@
       total += BigInt(item.amount);
       if (daily > maximum) maximum = daily;
     }
+    // Форматирует дату для графика.
     const displayDate = value => value.split("-").reverse().join(".");
     document.getElementById("chart-period").textContent =
       `${displayDate(chartPeriod.start)} — ${displayDate(chartPeriod.end)}`;
@@ -249,6 +287,7 @@
     document.getElementById("chart-bars").replaceChildren(fragment);
   }
 
+  // Обновляет список трат и итоги.
   function render() {
     const now = new Date();
     const currentMonth = localDay(now).slice(0, 7);
@@ -299,6 +338,7 @@
     renderLimit();
   }
 
+  // Проверяет и сохраняет новую трату.
   form.addEventListener("submit", event => {
     event.preventDefault();
     const rawAmount = amountInput.value.trim().replace(/[ \u00a0\u202f]/g, "");
@@ -332,6 +372,7 @@
     amountInput.focus();
   });
 
+  // Проверяет и применяет период графика.
   document.getElementById("chart-form").addEventListener("submit", event => {
     event.preventDefault();
     let startError = validDate(chartStart.value) ? "" : "Укажите корректную дату";
@@ -353,6 +394,7 @@
   reportMonthInput.addEventListener("change", selectReportMonth);
   searchInput.addEventListener("input", render);
   filterCategory.addEventListener("change", render);
+  // Сбрасывает поиск и фильтр категории.
   resetFilters.addEventListener("click", () => {
     searchInput.value = "";
     filterCategory.value = "";
@@ -360,6 +402,7 @@
   });
 
   // Explicitly reset transient filters, including browser-restored field values.
+  // Сбрасывает временные фильтры при открытии страницы.
   window.addEventListener("pageshow", () => {
     searchInput.value = "";
     filterCategory.value = "";
@@ -375,6 +418,7 @@
   render();
   // Refresh the month total when returning to an open page or crossing midnight.
   window.addEventListener("focus", render);
+  // Обновляет страницу при возвращении к ней.
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
   setInterval(render, 60000);
 })();

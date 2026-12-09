@@ -2,16 +2,18 @@
 
 // Запускает страницу учёта расходов.
 (() => {
+  const tips = [
+    "Записывайте траты каждый день.",
+    "Проверяйте расходы по категориям.",
+    "Задайте лимит на месяц.",
+    "Сравнивайте расходы разных месяцев.",
+    "Не забывайте записывать мелкие покупки."
+  ];
+  let tipIndex = 0;
+
   // Показывает приветствие по времени и случайный совет.
   function showGreeting() {
     const hour = new Date().getHours();
-    const tips = [
-      "Записывайте траты каждый день.",
-      "Проверяйте расходы по категориям.",
-      "Задайте лимит на месяц.",
-      "Сравнивайте расходы разных месяцев.",
-      "Не забывайте записывать мелкие покупки."
-    ];
     let greeting;
     if (hour < 12) {
       greeting = "Доброе утро";
@@ -21,9 +23,20 @@
       greeting = "Добрый вечер";
     }
     document.getElementById("greeting").textContent = greeting;
-    document.getElementById("daily-tip").textContent = tips[Math.floor(Math.random() * tips.length)];
+    tipIndex = Math.floor(Math.random() * tips.length);
+    document.getElementById("daily-tip").textContent = tips[tipIndex];
   }
 
+  // Показывает следующий совет по кругу.
+  function showNextTip() {
+    tipIndex += 1;
+    if (tipIndex >= tips.length) {
+      tipIndex = 0;
+    }
+    document.getElementById("daily-tip").textContent = tips[tipIndex];
+  }
+
+  document.getElementById("next-tip").addEventListener("click", showNextTip);
   showGreeting();
   const storageKey = "personal-expenses-v1";
   const categories = ["Еда", "Транспорт", "Дом", "Другое"];

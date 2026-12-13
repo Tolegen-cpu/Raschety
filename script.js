@@ -437,6 +437,8 @@
 })();
 const feedbackName = document.getElementById("feedback-name");
 const feedbackNameError = document.getElementById("feedback-name-error");
+const feedbackEmail = document.getElementById("feedback-email");
+const feedbackEmailError = document.getElementById("feedback-email-error");
 const feedbackStatus = document.getElementById("feedback-status");
 
 // Возвращает подсказку для неверного имени.
@@ -452,6 +454,19 @@ function getFeedbackNameError() {
   return "";
 }
 
+// Возвращает подсказку для неверного адреса электронной почты.
+function getFeedbackEmailError() {
+  const email = feedbackEmail.value;
+  if (email.trim() === "") {
+    return "Введите e-mail.";
+  } else if (email.length > 254) {
+    return "E-mail должен быть не длиннее 254 символов.";
+  } else if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email)) {
+    return "Введите e-mail в формате name@example.com без пробелов.";
+  }
+  return "";
+}
+
 // Убирает подсказку после исправления имени.
 feedbackName.addEventListener("input", () => {
   if (feedbackNameError.textContent !== "" && getFeedbackNameError() === "") {
@@ -459,14 +474,27 @@ feedbackName.addEventListener("input", () => {
   }
 });
 
-// Проверяет имя и показывает подтверждение при отправке формы.
+// Убирает подсказку после исправления адреса электронной почты.
+feedbackEmail.addEventListener("input", () => {
+  if (feedbackEmailError.textContent !== "" && getFeedbackEmailError() === "") {
+    feedbackEmailError.textContent = "";
+  }
+});
+
+// Проверяет поля и показывает подтверждение при отправке формы.
 document.getElementById("feedback-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const nameError = getFeedbackNameError();
+  const emailError = getFeedbackEmailError();
   feedbackNameError.textContent = nameError;
-  if (nameError !== "") {
+  feedbackEmailError.textContent = emailError;
+  if (nameError !== "" || emailError !== "") {
     feedbackStatus.textContent = "";
-    feedbackName.focus();
+    if (nameError !== "") {
+      feedbackName.focus();
+    } else {
+      feedbackEmail.focus();
+    }
   } else {
     feedbackStatus.textContent = "Спасибо, сообщение получено";
     event.currentTarget.reset();

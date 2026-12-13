@@ -207,7 +207,8 @@
           </div>
           <div class="min-w-0">
             <label class="block mb-2 text-body-small font-semibold" for="feedback-email">E-mail</label>
-            <input class="box-border block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-2 font-body text-body text-on-surface focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3" id="feedback-email" name="email" type="email">
+            <input class="box-border block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-2 font-body text-body text-on-surface focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3" id="feedback-email" name="email" type="email" aria-describedby="feedback-email-error">
+            <p id="feedback-email-error" class="m-0 mt-2 text-body-small text-on-surface empty:hidden" aria-live="polite"></p>
           </div>
           <div class="min-w-0">
             <label class="block mb-2 text-body-small font-semibold" for="feedback-phone">Номер</label>

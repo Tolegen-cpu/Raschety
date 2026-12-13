@@ -439,6 +439,8 @@ const feedbackName = document.getElementById("feedback-name");
 const feedbackNameError = document.getElementById("feedback-name-error");
 const feedbackEmail = document.getElementById("feedback-email");
 const feedbackEmailError = document.getElementById("feedback-email-error");
+const feedbackPhone = document.getElementById("feedback-phone");
+const feedbackPhoneError = document.getElementById("feedback-phone-error");
 const feedbackStatus = document.getElementById("feedback-status");
 
 // Возвращает подсказку для неверного имени.
@@ -467,6 +469,26 @@ function getFeedbackEmailError() {
   return "";
 }
 
+// Форматирует введённые цифры номера телефона.
+function formatFeedbackPhone(digits) {
+  if (digits === "") return "";
+  let formatted = "+" + digits.slice(0, 1);
+  if (digits.length > 1) formatted += " (" + digits.slice(1, 4);
+  if (digits.length > 4) formatted += ") " + digits.slice(4, 7);
+  if (digits.length > 7) formatted += " " + digits.slice(7, 9);
+  if (digits.length > 9) formatted += " " + digits.slice(9, 11);
+  return formatted;
+}
+
+// Возвращает подсказку для неполного или неверного номера.
+function getFeedbackPhoneError() {
+  const digits = feedbackPhone.value.replace(/\D/g, "");
+  if (digits !== "" && !/^7\d{10}$/.test(digits)) {
+    return "Введите номер из 11 цифр, начиная с 7.";
+  }
+  return "";
+}
+
 // Убирает подсказку после исправления имени.
 feedbackName.addEventListener("input", () => {
   if (feedbackNameError.textContent !== "" && getFeedbackNameError() === "") {
@@ -481,19 +503,57 @@ feedbackEmail.addEventListener("input", () => {
   }
 });
 
+// Позволяет удалять цифры рядом с разделителями маски.
+feedbackPhone.addEventListener("keydown", (event) => {
+  const start = feedbackPhone.selectionStart;
+  const end = feedbackPhone.selectionEnd;
+  if (start !== end || (event.key !== "Backspace" && event.key !== "Delete")) return;
+  if (event.key === "Backspace" && start > 0 && !/\d/.test(feedbackPhone.value[start - 1])) {
+    let position = start - 1;
+    while (position > 0 && !/\d/.test(feedbackPhone.value[position])) position--;
+    if (/\d/.test(feedbackPhone.value[position])) feedbackPhone.setSelectionRange(position, start);
+  } else if (event.key === "Delete" && start < feedbackPhone.value.length && !/\d/.test(feedbackPhone.value[start])) {
+    let position = start;
+    while (position < feedbackPhone.value.length && !/\d/.test(feedbackPhone.value[position])) position++;
+    if (position < feedbackPhone.value.length) feedbackPhone.setSelectionRange(start, position + 1);
+  }
+});
+
+// Применяет маску и убирает подсказку после исправления номера.
+feedbackPhone.addEventListener("input", () => {
+  const cursor = feedbackPhone.selectionStart;
+  const digitsBeforeCursor = feedbackPhone.value.slice(0, cursor).replace(/\D/g, "").length;
+  const digits = feedbackPhone.value.replace(/\D/g, "").slice(0, 11);
+  feedbackPhone.value = formatFeedbackPhone(digits);
+  let position = 0;
+  let count = 0;
+  while (position < feedbackPhone.value.length && count < digitsBeforeCursor) {
+    if (/\d/.test(feedbackPhone.value[position])) count++;
+    position++;
+  }
+  feedbackPhone.setSelectionRange(position, position);
+  if (feedbackPhoneError.textContent !== "" && getFeedbackPhoneError() === "") {
+    feedbackPhoneError.textContent = "";
+  }
+});
+
 // Проверяет поля и показывает подтверждение при отправке формы.
 document.getElementById("feedback-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const nameError = getFeedbackNameError();
   const emailError = getFeedbackEmailError();
+  const phoneError = getFeedbackPhoneError();
   feedbackNameError.textContent = nameError;
   feedbackEmailError.textContent = emailError;
-  if (nameError !== "" || emailError !== "") {
+  feedbackPhoneError.textContent = phoneError;
+  if (nameError !== "" || emailError !== "" || phoneError !== "") {
     feedbackStatus.textContent = "";
     if (nameError !== "") {
       feedbackName.focus();
-    } else {
+    } else if (emailError !== "") {
       feedbackEmail.focus();
+    } else {
+      feedbackPhone.focus();
     }
   } else {
     feedbackStatus.textContent = "Спасибо, сообщение получено";

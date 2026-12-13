@@ -441,6 +441,8 @@ const feedbackEmail = document.getElementById("feedback-email");
 const feedbackEmailError = document.getElementById("feedback-email-error");
 const feedbackPhone = document.getElementById("feedback-phone");
 const feedbackPhoneError = document.getElementById("feedback-phone-error");
+const feedbackMessage = document.getElementById("feedback-message");
+const feedbackMessageError = document.getElementById("feedback-message-error");
 const feedbackStatus = document.getElementById("feedback-status");
 
 // Возвращает подсказку для неверного имени.
@@ -485,6 +487,14 @@ function getFeedbackPhoneError() {
   const digits = feedbackPhone.value.replace(/\D/g, "");
   if (digits !== "" && !/^7\d{10}$/.test(digits)) {
     return "Введите номер из 11 цифр, начиная с 7.";
+  }
+  return "";
+}
+
+// Возвращает подсказку для слишком длинного сообщения.
+function getFeedbackMessageError() {
+  if (feedbackMessage.value.length > 300) {
+    return "Сообщение должно быть не длиннее 300 символов.";
   }
   return "";
 }
@@ -537,23 +547,34 @@ feedbackPhone.addEventListener("input", () => {
   }
 });
 
+// Убирает подсказку после сокращения сообщения.
+feedbackMessage.addEventListener("input", () => {
+  if (feedbackMessageError.textContent !== "" && getFeedbackMessageError() === "") {
+    feedbackMessageError.textContent = "";
+  }
+});
+
 // Проверяет поля и показывает подтверждение при отправке формы.
 document.getElementById("feedback-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const nameError = getFeedbackNameError();
   const emailError = getFeedbackEmailError();
   const phoneError = getFeedbackPhoneError();
+  const messageError = getFeedbackMessageError();
   feedbackNameError.textContent = nameError;
   feedbackEmailError.textContent = emailError;
   feedbackPhoneError.textContent = phoneError;
-  if (nameError !== "" || emailError !== "" || phoneError !== "") {
+  feedbackMessageError.textContent = messageError;
+  if (nameError !== "" || emailError !== "" || phoneError !== "" || messageError !== "") {
     feedbackStatus.textContent = "";
     if (nameError !== "") {
       feedbackName.focus();
     } else if (emailError !== "") {
       feedbackEmail.focus();
-    } else {
+    } else if (phoneError !== "") {
       feedbackPhone.focus();
+    } else {
+      feedbackMessage.focus();
     }
   } else {
     feedbackStatus.textContent = "Спасибо, сообщение получено";

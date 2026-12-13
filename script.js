@@ -435,9 +435,40 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
   setInterval(render, 60000);
 })();
-// Показывает подтверждение и очищает форму обратной связи.
+const feedbackName = document.getElementById("feedback-name");
+const feedbackNameError = document.getElementById("feedback-name-error");
+const feedbackStatus = document.getElementById("feedback-status");
+
+// Возвращает подсказку для неверного имени.
+function getFeedbackNameError() {
+  const name = feedbackName.value.trim();
+  if (name === "") {
+    return "Введите имя.";
+  } else if (name.length > 100) {
+    return "Имя должно быть не длиннее 100 символов.";
+  } else if (!/^\p{L}+(?:[ -]\p{L}+)*$/u.test(name)) {
+    return "Используйте буквы, пробелы и дефисы между частями имени.";
+  }
+  return "";
+}
+
+// Убирает подсказку после исправления имени.
+feedbackName.addEventListener("input", () => {
+  if (feedbackNameError.textContent !== "" && getFeedbackNameError() === "") {
+    feedbackNameError.textContent = "";
+  }
+});
+
+// Проверяет имя и показывает подтверждение при отправке формы.
 document.getElementById("feedback-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  document.getElementById("feedback-status").textContent = "Спасибо, сообщение получено";
-  event.currentTarget.reset();
+  const nameError = getFeedbackNameError();
+  feedbackNameError.textContent = nameError;
+  if (nameError !== "") {
+    feedbackStatus.textContent = "";
+    feedbackName.focus();
+  } else {
+    feedbackStatus.textContent = "Спасибо, сообщение получено";
+    event.currentTarget.reset();
+  }
 });

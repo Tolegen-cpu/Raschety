@@ -202,7 +202,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="min-w-0">
             <label class="block mb-2 text-body-small font-semibold" for="feedback-name">Имя</label>
-            <input class="box-border block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-2 font-body text-body text-on-surface focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3" id="feedback-name" name="name" type="text">
+            <input class="box-border block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-2 font-body text-body text-on-surface focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3" id="feedback-name" name="name" type="text" aria-describedby="feedback-name-error">
+            <p id="feedback-name-error" class="m-0 mt-2 text-body-small text-on-surface empty:hidden" aria-live="polite"></p>
           </div>
           <div class="min-w-0">
             <label class="block mb-2 text-body-small font-semibold" for="feedback-email">E-mail</label>

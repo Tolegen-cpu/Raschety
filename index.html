@@ -196,6 +196,31 @@
       <p id="empty-state" class="m-0 card border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-4 sm:p-6 min-w-0 text-on-surface shadow-level-1 empty text-center text-on-surface-variant">Пока нет трат</p>
       <ul class="grid gap-3 list-none m-0 p-0" id="expense-list" aria-label="Список трат"></ul>
     </section>
+    <section class="card mt-7 border border-solid border-outline-variant rounded-md-lg bg-surface-container-lowest p-4 sm:p-6 min-w-0 text-on-surface shadow-level-1" aria-labelledby="feedback-title">
+      <h2 id="feedback-title" class="m-0 mb-5 text-title">Обратная связь</h2>
+      <form id="feedback-form" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="min-w-0">
+            <label class="block mb-2 text-body-small font-semibold" for="feedback-name">Имя</label>
+            <input class="box-border block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-2 font-body text-body text-on-surface focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3" id="feedback-name" name="name" type="text">
+          </div>
+          <div class="min-w-0">
+            <label class="block mb-2 text-body-small font-semibold" for="feedback-email">E-mail</label>
+            <input class="box-border block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-2 font-body text-body text-on-surface focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3" id="feedback-email" name="email" type="email">
+          </div>
+          <div class="min-w-0">
+            <label class="block mb-2 text-body-small font-semibold" for="feedback-phone">Номер</label>
+            <input class="box-border block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-2 font-body text-body text-on-surface focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3" id="feedback-phone" name="phone" type="tel">
+          </div>
+          <div class="min-w-0 col-span-full">
+            <label class="block mb-2 text-body-small font-semibold" for="feedback-message">Сообщение</label>
+            <textarea class="box-border block w-full min-w-0 min-h-12 rounded-md-sm border border-solid border-outline bg-surface-container-lowest px-3 py-2 font-body text-body text-on-surface focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 resize-y" id="feedback-message" name="message" rows="3"></textarea>
+          </div>
+        </div>
+        <button class="mt-5 min-h-12 min-w-11 rounded-md-xl border-0 px-6 py-3 font-body text-body font-semibold bg-primary text-on-primary shadow-level-1 cursor-pointer enabled:hover:bg-primary-hover enabled:hover:shadow-level-2 enabled:active:bg-primary-pressed focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-primary focus-visible:outline-offset-3 w-full sm:w-auto" type="submit">Отправить</button>
+      </form>
+      <p id="feedback-status" class="m-0 mt-3 text-body-small text-on-surface empty:hidden" role="status"></p>
+    </section>
   </main>
 </body>
 </html>

@@ -435,3 +435,9 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
   setInterval(render, 60000);
 })();
+// Показывает подтверждение и очищает форму обратной связи.
+document.getElementById("feedback-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  document.getElementById("feedback-status").textContent = "Спасибо, сообщение получено";
+  event.currentTarget.reset();
+});

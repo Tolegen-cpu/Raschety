@@ -99,6 +99,20 @@
     input.setAttribute("aria-invalid", String(Boolean(message)));
   }
 
+  // Проверяет сумму новой траты.
+  function validAmount(value) {
+    const rawAmount = value.trim().replace(/[ \u00a0\u202f]/g, "");
+    const amount = Number(rawAmount);
+    return /^\d+$/.test(rawAmount) && !Number.isNaN(amount) && Number.isSafeInteger(amount) && amount > 0 && amount <= 10000000;
+  }
+
+  // Убирает ошибку суммы после исправления.
+  amountInput.addEventListener("input", () => {
+    if (amountInput.getAttribute("aria-invalid") === "true" && validAmount(amountInput.value)) {
+      setError(amountInput, "");
+    }
+  });
+
   try {
     const saved = localStorage.getItem(limitStorageKey);
     if (saved !== null) {
@@ -356,10 +370,10 @@
     event.preventDefault();
     const rawAmount = amountInput.value.trim().replace(/[ \u00a0\u202f]/g, "");
     const amount = Number(rawAmount);
-    const amountError = !/^\d+$/.test(rawAmount) || !Number.isSafeInteger(amount) || amount <= 0;
+    const amountError = !validAmount(amountInput.value);
     const dateError = !validDate(dateInput.value);
     const categoryError = !categories.includes(categoryInput.value);
-    setError(amountInput, amountError ? "Введите положительную сумму в целых тенге, например 5 000." : "");
+    setError(amountInput, amountError ? "Введите сумму в целых тенге, например 5 000" : "");
     setError(categoryInput, categoryError ? "Выберите категорию из списка." : "");
     setError(dateInput, dateError ? "Укажите корректную дату." : "");
     if (amountError || categoryError || dateError) {

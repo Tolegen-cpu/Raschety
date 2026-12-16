@@ -113,6 +113,13 @@
     }
   });
 
+  // Убирает ошибку комментария после сокращения.
+  commentInput.addEventListener("input", () => {
+    if (commentInput.getAttribute("aria-invalid") === "true" && commentInput.value.length <= 200) {
+      setError(commentInput, "");
+    }
+  });
+
   try {
     const saved = localStorage.getItem(limitStorageKey);
     if (saved !== null) {
@@ -373,11 +380,13 @@
     const amountError = !validAmount(amountInput.value);
     const dateError = !validDate(dateInput.value);
     const categoryError = !categories.includes(categoryInput.value);
+    const commentError = commentInput.value.length > 200;
     setError(amountInput, amountError ? "Введите сумму в целых тенге, например 5 000" : "");
     setError(categoryInput, categoryError ? "Выберите категорию из списка." : "");
     setError(dateInput, dateError ? "Укажите корректную дату." : "");
-    if (amountError || categoryError || dateError) {
-      (amountError ? amountInput : categoryError ? categoryInput : dateInput).focus();
+    setError(commentInput, commentError ? "Комментарий — не более 200 символов" : "");
+    if (amountError || categoryError || dateError || commentError) {
+      (amountError ? amountInput : categoryError ? categoryInput : dateError ? dateInput : commentInput).focus();
       return;
     }
     if (!storageReadable) {

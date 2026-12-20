@@ -20,6 +20,11 @@ export default function App() {
     setSpends((previousSpends) => [...previousSpends, { ...spend, id: crypto.randomUUID() }]);
   }
 
+  // Удаляет выбранную трату из списка.
+  function deleteSpend(id) {
+    setSpends((previousSpends) => previousSpends.filter((spend) => spend.id !== id));
+  }
+
   return (
     <main className="mx-auto w-[min(100%_-_32px,760px)] py-8 font-body text-on-surface">
       <h1 className="mb-8 text-headline font-bold text-primary">Учёт расходов на React</h1>
@@ -32,7 +37,7 @@ export default function App() {
         {showSpends && <ul className="m-0 grid list-none gap-4 p-0">
           {spends.map((spend) => (
             <li key={spend.id}>
-              <SpendCard category={spend.category} amount={spend.amount} date={spend.date} comment={spend.comment} />
+              <SpendCard category={spend.category} amount={spend.amount} date={spend.date} comment={spend.comment} onDelete={() => deleteSpend(spend.id)} />
             </li>
           ))}
         </ul>}

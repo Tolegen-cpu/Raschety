@@ -1,7 +1,7 @@
 ﻿import React from 'react';
 
 // Показывает категорию, сумму, дату и непустой комментарий траты.
-export default function SpendCard({ category, amount, date, comment }) {
+export default function SpendCard({ category, amount, date, comment, onDelete }) {
   const formattedAmount = Number.isFinite(amount) ? Math.round(amount).toLocaleString('ru-RU') : '0';
 
   return (
@@ -12,6 +12,7 @@ export default function SpendCard({ category, amount, date, comment }) {
       </div>
       <p className="mb-0 mt-2 text-body-small text-on-surface-variant"><time dateTime={date}>{date}</time></p>
       {comment && comment.trim() && <p className="mb-0 mt-2 text-body">{comment}</p>}
+      <button type="button" className="mt-4 min-h-11 rounded-md border border-outline-variant px-4" onClick={onDelete}>Удалить</button>
     </article>
   );
 }

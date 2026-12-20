@@ -1,4 +1,4 @@
-﻿import React from 'react';
+﻿import React, { useState } from 'react';
 import SpendCard from './components/SpendCard.jsx';
 import './App.css';
 
@@ -10,17 +10,22 @@ const spends = [
 
 // Показывает примеры трат.
 export default function App() {
+  const [showSpends, setShowSpends] = useState(true);
+
   return (
     <main className="mx-auto w-[min(100%_-_32px,760px)] py-8 font-body text-on-surface">
       <h1 className="mb-8 text-headline font-bold text-primary">Учёт расходов на React</h1>
       <section aria-label="Список трат">
-        <ul className="m-0 grid list-none gap-4 p-0">
+        <button type="button" className="mb-4 min-h-11" onClick={() => setShowSpends(!showSpends)}>
+          {showSpends ? 'Скрыть траты' : 'Показать траты'}
+        </button>
+        {showSpends && <ul className="m-0 grid list-none gap-4 p-0">
           {spends.map((spend) => (
             <li key={spend.id}>
               <SpendCard category={spend.category} amount={spend.amount} date={spend.date} comment={spend.comment} />
             </li>
           ))}
-        </ul>
+        </ul>}
       </section>
     </main>
   );

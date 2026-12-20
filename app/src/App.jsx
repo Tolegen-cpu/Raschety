@@ -1,0 +1,27 @@
+﻿import React from 'react';
+import SpendCard from './components/SpendCard.jsx';
+import './App.css';
+
+const spends = [
+  { id: 1, category: 'Еда', amount: 5000, date: '2026-12-15', comment: 'Продукты' },
+  { id: 2, category: 'Такси', amount: 2500, date: '2026-12-16', comment: '' },
+  { id: 3, category: 'Кафе', amount: 12000, date: '2026-12-17', comment: 'Обед' },
+];
+
+// Показывает примеры трат.
+export default function App() {
+  return (
+    <main className="mx-auto w-[min(100%_-_32px,760px)] py-8 font-body text-on-surface">
+      <h1 className="mb-8 text-headline font-bold text-primary">Учёт расходов на React</h1>
+      <section aria-label="Список трат">
+        <ul className="m-0 grid list-none gap-4 p-0">
+          {spends.map((spend) => (
+            <li key={spend.id}>
+              <SpendCard category={spend.category} amount={spend.amount} date={spend.date} comment={spend.comment} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}

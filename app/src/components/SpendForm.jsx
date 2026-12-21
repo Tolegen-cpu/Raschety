@@ -41,7 +41,7 @@ export default function SpendForm({ onAdd, categories, disabled }) {
   }
 
   return <Dialog open={open} onOpenChange={setOpen}>
-    <DialogTrigger asChild><Button className="min-h-11 min-w-11 px-6" disabled={disabled}>Добавить трату</Button></DialogTrigger>
+    <DialogTrigger asChild><Button size="xl" className="min-w-11" disabled={disabled}>Добавить трату</Button></DialogTrigger>
     <DialogContent showCloseButton={false} className="max-h-[calc(100dvh-32px)] overflow-y-auto rounded-md-lg bg-surface-container-lowest p-6 sm:max-w-lg">
       <DialogHeader><DialogTitle className="text-title font-semibold">Добавить трату</DialogTitle><DialogDescription>Заполните сумму, категорию и дату.</DialogDescription></DialogHeader>
       <form noValidate onSubmit={handleSubmit} className="grid gap-4">

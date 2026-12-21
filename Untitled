@@ -1,0 +1,1 @@
+npx shadcn@latest init -t vite -b radix -p nova -y

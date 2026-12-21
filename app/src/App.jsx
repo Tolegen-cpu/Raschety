@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import SpendCard from './components/SpendCard.jsx';
 import SpendForm from './components/SpendForm.jsx';
+import MonthlyLimit from './components/MonthlyLimit.jsx';
 import { Button } from './components/ui/button.jsx';
 
 const storageKey = 'react-personal-expenses-v1';
@@ -77,6 +78,7 @@ export default function App() {
         <div><h2 id="summary-title" className="m-0 text-title font-semibold">За текущий месяц</h2><p className="mt-2 mb-0">{now.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })}</p></div>
         <strong className="text-2xl [overflow-wrap:anywhere]" aria-live="polite">{initial.readable ? money(total) : 'Недоступно'}</strong>
       </section>
+      <MonthlyLimit expenses={expenses} categories={categories} readable={initial.readable} month={month} />
       <section aria-labelledby="add-title"><h2 id="add-title" className="mb-4 text-title font-semibold">Добавить трату</h2><SpendForm onAdd={addExpense} categories={categories} disabled={!initial.readable} /></section>
       {storageError && <p role="alert" className="m-0 text-error">{storageError}</p>}
       <section aria-labelledby="list-title"><h2 id="list-title" className="mb-4 text-title font-semibold">Все траты</h2>

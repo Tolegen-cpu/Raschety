@@ -4,6 +4,7 @@ import SpendForm from './components/SpendForm.jsx';
 import MonthlyLimit from './components/MonthlyLimit.jsx';
 import ExpenseReports from './components/ExpenseReports.jsx';
 import ExpenseFilter from './components/ExpenseFilter.jsx';
+import FeedbackForm from './components/FeedbackForm.jsx';
 import { Button } from './components/ui/button.jsx';
 
 const storageKey = 'react-personal-expenses-v1';
@@ -95,6 +96,7 @@ export default function App() {
         {initial.readable && ordered.length === 0 && <p className="rounded-md-lg border border-outline-variant bg-surface-container-lowest p-6 text-on-surface-variant">{filtering ? 'Ничего не найдено' : 'Пока нет трат'}</p>}
         <ul className="m-0 grid list-none gap-4 p-0">{ordered.map(({ item, index }) => <li key={index}><SpendCard {...item} /></li>)}</ul>
       </section>
+      <FeedbackForm />
     </main>
   </div>;
 }

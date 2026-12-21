@@ -1,18 +1,11 @@
-﻿import React from 'react';
+﻿import { money } from '../App.jsx';
+import { Card, CardContent } from './ui/card.jsx';
 
-// Показывает категорию, сумму, дату и непустой комментарий траты.
-export default function SpendCard({ category, amount, date, comment, onDelete }) {
-  const formattedAmount = Number.isFinite(amount) ? Math.round(amount).toLocaleString('ru-RU') : '0';
-
-  return (
-    <article className="min-w-0 rounded-md-lg border border-outline-variant bg-surface-container-lowest p-6 shadow-level-1 [overflow-wrap:anywhere]">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="m-0 text-title font-semibold">{category}</h2>
-        <p className="m-0 text-title font-bold text-primary">{formattedAmount} ₸</p>
-      </div>
-      <p className="mb-0 mt-2 text-body-small text-on-surface-variant"><time dateTime={date}>{date}</time></p>
-      {comment && comment.trim() && <p className="mb-0 mt-2 text-body">{comment}</p>}
-      <button type="button" className="mt-4 min-h-11 rounded-md border border-outline-variant px-4" onClick={onDelete}>Удалить</button>
-    </article>
-  );
+// Показывает категорию, сумму, дату и комментарий траты.
+export default function SpendCard({ category, amount, date, comment }) {
+  return <Card className="min-w-0 rounded-md-lg border border-outline-variant bg-surface-container-lowest shadow-level-1"><CardContent className="[overflow-wrap:anywhere]">
+    <div className="flex flex-wrap justify-between gap-2"><strong>{category}</strong><strong>{money(amount)}</strong></div>
+    <p className="mt-2 mb-0 text-body-small text-on-surface-variant"><time dateTime={date}>{new Date(`${date}T12:00:00`).toLocaleDateString('ru-RU')}</time></p>
+    {comment && <p className="mt-2 mb-0 whitespace-pre-wrap">{comment}</p>}
+  </CardContent></Card>;
 }

@@ -143,4 +143,7 @@
   html {
     @apply font-sans;
   }
+}@theme {
+  --color-primary-container: #f8dce3;
+  --color-error: #a32128;
 }

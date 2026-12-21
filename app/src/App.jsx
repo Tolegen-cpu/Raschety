@@ -2,6 +2,8 @@
 import SpendCard from './components/SpendCard.jsx';
 import SpendForm from './components/SpendForm.jsx';
 import MonthlyLimit from './components/MonthlyLimit.jsx';
+import ExpenseReports from './components/ExpenseReports.jsx';
+import ExpenseFilter from './components/ExpenseFilter.jsx';
 import { Button } from './components/ui/button.jsx';
 
 const storageKey = 'react-personal-expenses-v1';
@@ -44,12 +46,17 @@ export default function App() {
   const [expenses, setExpenses] = useState(initial.expenses);
   const [storageError, setStorageError] = useState(initial.readable ? '' : 'Не удалось прочитать сохранённые траты. Проверьте доступ к хранилищу и обновите страницу.');
   const [tipIndex, setTipIndex] = useState(() => Math.floor(Math.random() * tips.length));
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('');
   const now = new Date();
   const hour = now.getHours();
   const greeting = hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
   const month = localDay(now).slice(0, 7);
   const total = expenses.filter(item => item.date.slice(0, 7) === month).reduce((sum, item) => sum + BigInt(item.amount), 0n);
-  const ordered = expenses.map((item, index) => ({ item, index })).sort((first, second) => second.item.date.localeCompare(first.item.date) || first.index - second.index);
+  const filtered = expenses.filter(item => (!category || item.category === category) && item.comment.toLocaleLowerCase('ru-RU').includes(search.trim().toLocaleLowerCase('ru-RU')));
+  const ordered = filtered.map((item, index) => ({ item, index })).sort((first, second) => second.item.date.localeCompare(first.item.date) || first.index - second.index);
+  const filtering = Boolean(search.trim() || category);
+  const filteredTotal = filtered.reduce((sum, item) => sum + BigInt(item.amount), 0n);
 
   // Сохраняет новую трату до обновления экрана.
   function addExpense(expense) {
@@ -79,10 +86,13 @@ export default function App() {
         <strong className="text-2xl [overflow-wrap:anywhere]" aria-live="polite">{initial.readable ? money(total) : 'Недоступно'}</strong>
       </section>
       <MonthlyLimit expenses={expenses} categories={categories} readable={initial.readable} month={month} />
+      <ExpenseReports expenses={expenses} readable={initial.readable} />
       <section aria-labelledby="add-title"><h2 id="add-title" className="mb-4 text-title font-semibold">Добавить трату</h2><SpendForm onAdd={addExpense} categories={categories} disabled={!initial.readable} /></section>
       {storageError && <p role="alert" className="m-0 text-error">{storageError}</p>}
+      <ExpenseFilter search={search} category={category} categories={categories} onSearch={setSearch} onCategory={setCategory} onReset={() => { setSearch(''); setCategory(''); }} />
       <section aria-labelledby="list-title"><h2 id="list-title" className="mb-4 text-title font-semibold">Все траты</h2>
-        {initial.readable && ordered.length === 0 && <p className="rounded-md-lg border border-outline-variant bg-surface-container-lowest p-6 text-on-surface-variant">Пока нет трат</p>}
+        {initial.readable && filtering && <p aria-live="polite">Найдено: {ordered.length}. Итого по фильтру: <strong>{money(filteredTotal)}</strong></p>}
+        {initial.readable && ordered.length === 0 && <p className="rounded-md-lg border border-outline-variant bg-surface-container-lowest p-6 text-on-surface-variant">{filtering ? 'Ничего не найдено' : 'Пока нет трат'}</p>}
         <ul className="m-0 grid list-none gap-4 p-0">{ordered.map(({ item, index }) => <li key={index}><SpendCard {...item} /></li>)}</ul>
       </section>
     </main>
